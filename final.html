@@ -176,7 +176,9 @@ main{max-width:var(--max); margin:0 auto; padding:0 var(--gut)}
   .sl{width:60vw}
 }
 @media (max-width:420px){ .tr img{height:100px} .go,.ghost{width:100%; justify-content:center} }
-@media (prefers-reduced-motion: reduce){ *{animation:none !important; transition:none !important} }
+/* 11-16 주인님: 아련하게 벚꽃이 자연스럽게 내리기 */
+#sakura{position:fixed; inset:0; width:100%; height:100%; z-index:50; pointer-events:none}
+@media (prefers-reduced-motion: reduce){ *{animation:none !important; transition:none !important} #sakura{display:none} }
 </style>
 </head>
 <body>
@@ -281,6 +283,54 @@ main{max-width:var(--max); margin:0 auto; padding:0 var(--gut)}
   <div class="foot"><a href="team.html">시즌 2 팀전 기록</a> · <a href="./?battle">시즌 1 트레이너 배틀</a> · <a href="memories.html">📸 추억 저장소</a></div>
 </section>
 
+<canvas id="sakura" aria-hidden="true"></canvas>
+<script>
+// 벚꽃: 천천히 흔들리며 내려오는 꽃잎. 크기·빠르기·흐림을 섞어 깊이감, 화면 밖이면 멈춤
+(function(){
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var cv = document.getElementById('sakura'), cx = cv.getContext('2d'), W, H, DPR = Math.min(devicePixelRatio || 1, 2), ps = [];
+  var COLS = ['255,214,226', '255,192,210', '255,228,236', '250,180,200'];
+  function size(){ W = innerWidth; H = innerHeight; cv.width = W * DPR; cv.height = H * DPR; cx.setTransform(DPR, 0, 0, DPR, 0, 0); }
+  function petal(top){
+    var z = Math.random();               // 0 = 멀리(작고 흐림), 1 = 가까이(크고 또렷)
+    return { x: Math.random() * W, y: top ? -20 - Math.random() * H * .3 : Math.random() * H,
+      r: 6 + z * 9, vy: .25 + z * .55, vx: .15 + Math.random() * .35, sw: .6 + Math.random() * 1.2, ph: Math.random() * 6.28,
+      rot: Math.random() * 6.28, vr: (Math.random() - .5) * .02, fl: Math.random() * 6.28, a: .35 + z * .45, c: COLS[(Math.random() * COLS.length) | 0] };
+  }
+  function draw(p){
+    var s = Math.cos(p.fl);              // 뒤집히며 납작해지는 느낌
+    cx.save(); cx.translate(p.x, p.y); cx.rotate(p.rot); cx.scale(1, .55 + .45 * Math.abs(s));
+    var g = cx.createLinearGradient(0, -p.r, 0, p.r);
+    g.addColorStop(0, 'rgba(' + p.c + ',' + p.a + ')'); g.addColorStop(1, 'rgba(255,245,248,' + (p.a * .8) + ')');
+    cx.fillStyle = g; cx.shadowColor = 'rgba(255,190,215,' + (p.a * .9) + ')'; cx.shadowBlur = 6 + (1 - p.a) * 10; cx.beginPath();
+    cx.moveTo(0, p.r);
+    cx.bezierCurveTo(p.r * .95, p.r * .35, p.r * .7, -p.r * .8, p.r * .18, -p.r);
+    cx.lineTo(0, -p.r * .72);            // 벚꽃잎 끝의 작은 홈
+    cx.lineTo(-p.r * .18, -p.r);
+    cx.bezierCurveTo(-p.r * .7, -p.r * .8, -p.r * .95, p.r * .35, 0, p.r);
+    cx.fill(); cx.restore();
+  }
+  function count(){ return W < 600 ? 28 : 55; }
+  size(); for (var i = 0; i < count(); i++) ps.push(petal(false));
+  addEventListener('resize', function(){ size(); while (ps.length > count()) ps.pop(); while (ps.length < count()) ps.push(petal(true)); });
+  var last = 0, run = true;
+  document.addEventListener('visibilitychange', function(){ run = !document.hidden; if (run) { last = 0; requestAnimationFrame(tick); } });
+  function tick(t){
+    if (!run) return;
+    var dt = last ? Math.min((t - last) / 16.7, 3) : 1; last = t;
+    cx.clearRect(0, 0, W, H);
+    var wind = Math.sin(t / 4200) * .35;  // 아주 약한 바람이 오갔다 함
+    for (var i = 0; i < ps.length; i++){
+      var p = ps[i]; p.ph += .012 * dt; p.fl += .03 * dt; p.rot += p.vr * dt;
+      p.y += p.vy * dt; p.x += (p.vx + wind + Math.sin(p.ph) * p.sw * .5) * dt;
+      if (p.y > H + 20 || p.x > W + 30 || p.x < -30) ps[i] = petal(true);
+      draw(p);
+    }
+    requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+})();
+</script>
 <script>
 (function(){
   var P = [
