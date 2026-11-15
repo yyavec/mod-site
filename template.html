@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <script src="assets/admin.js"></script>
 <script>
-// 10-21 주인님: 들어오면 Chapter.2 → 2:2 팀전(team.html)이 가장 먼저. 박물관/세계수 갈림길은 그다음
+// 11-16 주인님: 들어오면 파이널 스테이지(final.html)가 가장 먼저. 박물관/세계수 갈림길은 그다음
+// (예전 10-21 시즌 2 team.html 자동 이동은 11-12에 끔 → 이제 시즌 2는 홈 배너 .tbb2)
 (function(){var q=location.search;
   if(location.hash||/[?&](nf|battle|story|deckadmin|home)\b/.test(q))return;
-  try{if(sessionStorage.getItem("ch2-done"))return;}catch(e){return;}
-  return; /* 11-12 주인님: 시즌 2도 1처럼 홈 배너(.tbb2)로만. 다시 켜려면 이 줄을 지우기 */
-  location.replace("team.html");
+  try{if(sessionStorage.getItem("fin-done"))return;}catch(e){return;}
+  location.replace("final.html");
 })();
 </script>
 <script>
@@ -2363,10 +2363,10 @@ html .fork .fork-n{font:800 clamp(22px, 2.6vw, 30px)/1.15 var(--font); text-alig
       <div class="lgd-champ"><img src="assets/players/DaeJang09.png" alt="이연규 마크 스킨" loading="lazy"><div><span>👑 트레이너 배틀 우승</span><b>이연규</b><small>결승 2 : 0 완승! 축하합니다 🎉</small></div></div>
     </div>
   </section>
-  <a class="tbb tbb3" href="final.html" aria-label="파이널 라운드" hidden>
+  <a class="tbb tbb3" href="final.html" aria-label="파이널 스테이지">
     <span class="tbb-sky" aria-hidden="true"></span>
     <span class="tbb3-f" aria-hidden="true">F</span>
-    <span class="tbb-in"><span class="tbb-tag">FINAL ROUND · 날짜 미정</span><b class="tbb-h">마지막 파이널 라운드</b><span class="tbb-d">시즌의 마지막 무대가 곧 열려요</span></span>
+    <span class="tbb-in"><span class="tbb-tag">FINAL STAGE · 날짜 곧 공개</span><b class="tbb-h">마지막 파이널 스테이지</b><span class="tbb-d">새 노천극장 아레나에서 시즌의 마지막 승부가 열려요</span></span>
     <span class="tbb-go">보러 가기 <span aria-hidden="true">→</span></span>
   </a>
   <a class="tbb tbb2" href="team.html#result" aria-label="2차 2:2 팀전 결과 다시 보기">
