@@ -147,7 +147,7 @@ try {
   Step 6 '서버 목록 · 런처 등록'
   ServersDat (Join-Path $game 'servers.dat') ([string]$cfg.server.name) ([string]$cfg.server.address)
   $ram = [math]::Round((Get-CimInstance Win32_ComputerSystem).TotalPhysicalMemory / 1GB)
-  $xmx = if ($ram -ge 15) { 6 } elseif ($ram -ge 7) { 4 } else { 3 }
+  $xmx = if ($ram -ge 30) { 8 } elseif ($ram -ge 15) { 6 } elseif ($ram -ge 7) { 5 } else { 3 }
   $now = (Get-Date).ToUniversalTime().ToString('yyyy-MM-ddTHH:mm:ss.fffZ')
   $prof = [pscustomobject]@{
     name          = [string]$cfg.profileName
