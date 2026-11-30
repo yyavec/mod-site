@@ -35,7 +35,7 @@ a{color:inherit}
 #fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
 
 /* ── 히어로 ── */
-.hero{position:relative;min-height:100svh;display:grid;place-items:center;padding:72px var(--gut) 56px;overflow:hidden;isolation:isolate;text-align:center}
+.hero{position:relative;min-height:100svh;display:grid;grid-template-columns:minmax(0,1fr);place-items:center;padding:72px var(--gut) 56px;overflow:hidden;isolation:isolate;text-align:center}
 .hero::before{content:"";position:absolute;inset:0;z-index:-2;background:url(assets/final/stadium.webp) center 40%/cover;opacity:.28;filter:saturate(1.2)}
 .hero::after{content:"";position:absolute;inset:0;z-index:-1;background:
   radial-gradient(60% 50% at 50% 38%,rgba(169,112,255,.35),transparent 70%),
@@ -46,7 +46,7 @@ a{color:inherit}
   background:repeating-conic-gradient(from 0deg,#fff 0 6deg,transparent 6deg 18deg);
   -webkit-mask:radial-gradient(closest-side,#000,transparent 75%);mask:radial-gradient(closest-side,#000,transparent 75%);animation:spin 80s linear infinite}
 @keyframes spin{to{rotate:360deg}}
-.wrap{max-width:980px;width:100%}
+.wrap{max-width:980px;width:100%;min-width:0}
 .chip{display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border:1px solid rgba(255,203,5,.45);border-radius:999px;background:rgba(255,203,5,.1);
   color:var(--gold);font:700 13px/1 var(--latin);letter-spacing:.14em}
 .chip i{width:7px;height:7px;border-radius:50%;background:var(--gold);box-shadow:0 0 10px var(--gold);animation:blink 1.4s ease-in-out infinite}
@@ -129,6 +129,18 @@ footer{padding:24px var(--gut) 40px;text-align:center;color:var(--text-3);font-s
 .na-s{margin:10px 0 0;color:var(--text-3);font-size:13px}
 .toast{position:fixed;left:50%;bottom:28px;translate:-50% 20px;opacity:0;padding:12px 18px;border-radius:12px;background:#fff;color:#111;font-weight:700;transition:.25s;z-index:20}
 .toast.on{opacity:1;translate:-50% 0}
+@media (max-width:560px){
+  .kicker{letter-spacing:.14em;font-size:12px}
+  .crew{gap:2px;height:96px;overflow:hidden}
+  .crew img:nth-child(n+7),.crew .box:nth-of-type(2){display:none}
+  .dl{padding:16px 20px;gap:12px;font-size:18px;width:100%;justify-content:center}
+  .ghost{width:100%;justify-content:center}
+  .newaddr{padding:16px 14px}
+  .na-v{font-size:28px}
+  .lead br{display:none}
+  .steps li{grid-template-columns:40px 1fr;gap:12px;padding:16px}
+  .steps li::before{width:40px;height:40px;font-size:19px}
+}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}#fx{display:none}}
 </style>
 </head>
@@ -141,7 +153,7 @@ footer{padding:24px var(--gut) 40px;text-align:center;color:var(--text-3);font-s
     <span class="chip"><i></i>BIG NEWS · 11.30</span>
     <p class="kicker">NOCHEN × COBBLEVERSE</p>
     <h1><span class="l1">우린</span><span class="l2">코블버스로</span><span class="l3">이사했습니다<span class="bang">!</span><span class="bang">!</span></span></h1>
-    <p class="lead">서버도 <b>삐끼의 24시간 컴퓨터</b>로 옮기고, 메모리도 <b>10GB → 18GB</b>로 늘렸어요.<br>새 집, 새 포켓몬, 새 모험. <b>접속하려면 모드를 새로 받아야 해요.</b></p>
+    <p class="lead">서버도 <b>삐끼의 24시간 컴퓨터</b>로 옮기고, 메모리도 <b>10GB → 18GB</b>로 늘렸어요.<br> 새 집, 새 포켓몬, 새 모험. <b>접속하려면 모드를 새로 받아야 해요.</b></p>
     <div class="newaddr">
       <p class="na-k">NEW ADDRESS · 새 서버 주소</p>
       <div class="na-row"><code class="na-v">121.161.127.112</code><button class="copy na-c" type="button" data-copy="121.161.127.112">주소 복사</button></div>
