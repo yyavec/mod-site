@@ -910,15 +910,6 @@
    "size": 332100
   },
   {
-   "file": "musicnotification-fabric-3.0.0+mc1.21.1.jar",
-   "id": "musicnotification",
-   "name": "MusicNotification",
-   "version": "3.0.0",
-   "desc": "Add notifications when music is played in the game with info about the track being played. And play music any time you want.",
-   "env": "client",
-   "size": 139713
-  },
-  {
    "file": "neruina-3.3.3+1.21.1-fabric.jar",
    "id": "neruina",
    "name": "Neruina",
