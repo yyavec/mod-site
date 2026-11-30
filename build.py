@@ -423,6 +423,11 @@ def main():
         rep["G_CONFIG_DL"] = (f'<a class="inst-dl cfg-dl" href="{e(curl)}"><svg class="i"><use href="#i-dl"/></svg><span><b>설정 파일 받기</b>'
                               f'<small>{e(cfg.get("name") or cfg["file"])} · {fmt_size(int(cfg.get("size") or 0))}</small></span></a>')
         rep["G_CONFIG_HIDDEN"] = ""
+    elif load_theme().get("install_config"):  # 11-30 코블버스: 설정·리소스팩 묶음 (릴리스 cv)
+        curl = load_theme()["install_config"]
+        rep["G_CONFIG_DL"] = (f'<a class="inst-dl cfg-dl" href="{e(curl)}"><svg class="i"><use href="#i-dl"/></svg><span><b>설정·리소스팩 받기</b>'
+                              f'<small>코블버스 설정 · 리소스팩 · 셰이더 · 약 530MB</small></span></a>')
+        rep["G_CONFIG_HIDDEN"] = ""
     else:
         rep["G_CONFIG_DL"], rep["G_CONFIG_HIDDEN"] = "", "hidden"
 

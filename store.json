@@ -1,6 +1,339 @@
 {
  "mods": [
   {
+   "file": "AdvancementPlaques-1.21.1-fabric-1.6.8.jar",
+   "id": "advancementplaques",
+   "name": "Advancement Plaques",
+   "version": "1.6.8",
+   "desc": "Replaces standard advancement toasts with fancy plaques.",
+   "env": "client",
+   "size": 195505
+  },
+  {
+   "file": "BadOptimizations-2.4.1-1.21.1.jar",
+   "id": "badoptimizations",
+   "name": "BadOptimizations",
+   "version": "2.4.1",
+   "desc": "Optimization mod that focuses on things other than rendering",
+   "env": "client",
+   "size": 283566
+  },
+  {
+   "file": "BetterF1-Fabric-1.1+1.21.7.jar",
+   "id": "betterf1",
+   "name": "BetterF1",
+   "version": "1.1",
+   "desc": "Hide parts of your HUD using F1.",
+   "env": "client",
+   "size": 22834
+  },
+  {
+   "file": "BetterF3-11.0.3-Fabric-1.21.1.jar",
+   "id": "betterf3",
+   "name": "BetterF3",
+   "version": "11.0.3",
+   "desc": "Replaces Minecraft's original debug HUD with a highly customizable, more human-readable HUD.",
+   "env": "client",
+   "size": 1810710
+  },
+  {
+   "file": "BetterThirdPerson-Fabric-1.21-1.9.0.jar",
+   "id": "betterthirdperson",
+   "name": "Better Third Person",
+   "version": "1.9.0",
+   "desc": "Adds independent camera rotation for third-person view",
+   "env": "client",
+   "size": 52188
+  },
+  {
+   "file": "Carved.Wood-fabric-1.21.1-1.9.7-B.jar",
+   "id": "carved_wood",
+   "name": "Carved Wood",
+   "version": "1.9.7-B",
+   "desc": "Adds new wooden blocks and new variants of existing wooden blocks!Twitter/X:I_AmMaker",
+   "env": "",
+   "size": 2891665
+  },
+  {
+   "file": "CobbleDollars-fabric-2.0.0+Beta-5.1+1.21.1.jar",
+   "id": "cobbledollars",
+   "name": "CobbleDollars",
+   "version": "2.0.0+Beta-5.1+1.21.1",
+   "desc": "Accumulate CobbleDollars and spend it all at merchants!",
+   "env": "",
+   "size": 369528
+  },
+  {
+   "file": "CobbleFurnies-fabric-1.2.jar",
+   "id": "cobblefurnies",
+   "name": "CobbleFurnies",
+   "version": "1.2",
+   "desc": "Whether you're building a professor's lab, a bustling Pokécenter, or just a cozy cabin in the woods, CobbleFurnies is here to make your world feel more alive!",
+   "env": "",
+   "size": 2337235
+  },
+  {
+   "file": "Cobblemon-fabric-1.7.3+1.21.1.jar",
+   "id": "cobblemon",
+   "name": "Cobblemon",
+   "version": "1.7.3+1.21.1",
+   "desc": "Adds Pokémon to the world, letting you find, battle, capture, and evolve them.",
+   "env": "",
+   "size": 135801550
+  },
+  {
+   "file": "CobbleverseBadges-1.3.jar",
+   "id": "cobbleversebadges",
+   "name": "COBBLEVERSE Badges",
+   "version": "1.3",
+   "desc": "Adds Pokémon Gym Badges and League Trophies from Kanto, Johto, Hoenn and Sinnoh regions. Fully integrated with the COBBLEVERSE modpack.  Pokémon is a trademark of Nintendo, Creatures Inc., and GAME FR",
+   "env": "",
+   "size": 137015
+  },
+  {
+   "file": "Cobbreeding-fabric-2.2.2.jar",
+   "id": "cobbreeding",
+   "name": "Cobbreeding",
+   "version": "2.2.2",
+   "desc": "Adds Pokémon breeding to Cobblemon!",
+   "env": "",
+   "size": 475560
+  },
+  {
+   "file": "Controlling-fabric-1.21.1-19.0.5.jar",
+   "id": "controlling",
+   "name": "Controlling",
+   "version": "19.0.5",
+   "desc": "Adds the ability to search for keybinds using their name in the KeyBinding menu, this allows players to easily find a key binding in the menu.",
+   "env": "client",
+   "size": 83679
+  },
+  {
+   "file": "DAP.ur.Homie.-3.0.1.jar",
+   "id": "coopmoves",
+   "name": "DAP Ur Homie!",
+   "version": "3.0.1",
+   "desc": "DAP up UR HOMIES, and MORE! Achieve Perfect Friendship with your friends!",
+   "env": "",
+   "size": 9108875
+  },
+  {
+   "file": "Debugify-1.21.1+1.0.jar",
+   "id": "debugify",
+   "name": "Debugify",
+   "version": "1.21.1+1.0",
+   "desc": "Fixes Minecraft bugs found on the bug tracker  License stuff: j-Tai's TieFix - Code used licensed under LGPLv3 FlashyReese's Sodium Extra - Code used licensed under LGPLv3 Ampflower's 2x2 Surrounded S",
+   "env": "",
+   "size": 292202
+  },
+  {
+   "file": "EuphoriaPatcher-1.9.3-r5.8.1-fabric.jar",
+   "id": "euphoria_patcher",
+   "name": "Euphoria Patcher",
+   "version": "1.9.3-r5.8.1-fabric",
+   "desc": "A mod that applies the Euphoria Patches add-on to Complementary Shaders. Enable and Change Euphoria Patches Settings in the shaderpack settings menu Report issues on discord!",
+   "env": "client",
+   "size": 4296552
+  },
+  {
+   "file": "ForgeConfigAPIPort-v21.1.6-1.21.1-Fabric.jar",
+   "id": "forgeconfigapiport",
+   "name": "Forge Config API Port",
+   "version": "21.1.6",
+   "desc": "Provides NeoForge's & Forge's config systems to other modding ecosystems. Designed for a multi-loader architecture.",
+   "env": "",
+   "size": 633065
+  },
+  {
+   "file": "Gts-2.5.1-fabric.jar",
+   "id": "gts",
+   "name": "Cobblemon GTS",
+   "version": "2.5.1",
+   "desc": "A Global Trading System mod made for Cobblemon to allow player to player sales.",
+   "env": "",
+   "size": 1386494
+  },
+  {
+   "file": "Iceberg-1.21.1-fabric-1.3.2.jar",
+   "id": "iceberg",
+   "name": "Iceberg",
+   "version": "1.3.2",
+   "desc": "A library containing events, helpers, and utilities to make modding easier.",
+   "env": "",
+   "size": 413302
+  },
+  {
+   "file": "ImmediatelyFast-Fabric-1.6.11+1.21.1.jar",
+   "id": "immediatelyfast",
+   "name": "ImmediatelyFast",
+   "version": "1.6.11+1.21.1",
+   "desc": "Speed up and optimize immediate mode rendering in Minecraft",
+   "env": "client",
+   "size": 336763
+  },
+  {
+   "file": "Luckys-Cozyhome-Refurnished-1.1.20.jar",
+   "id": "cozyhome",
+   "name": "Cozy Home",
+   "version": "1.1.20",
+   "desc": "This mod adds furniture into the game!",
+   "env": "",
+   "size": 3121070
+  },
+  {
+   "file": "LumyMon-0.6.6.jar",
+   "id": "lumymon",
+   "name": "LumyMon",
+   "version": "0.6.6",
+   "desc": "Enhance your gameplay with custom additions.\nFully integrated with the COBBLEVERSE modpack.\n\nPokémon is a trademark of Nintendo, Creatures Inc., and GAME FREAK inc.",
+   "env": "",
+   "size": 2331858
+  },
+  {
+   "file": "LumyREI-1.1.3.jar",
+   "id": "lumyrei",
+   "name": "LumyREI",
+   "version": "1.1.3",
+   "desc": "REI integration for Cobblemon (Cooking Pot & Brewing Stand) and Stark Forge recipes.",
+   "env": "client",
+   "size": 66283
+  },
+  {
+   "file": "MobsBeGone-0.0.7.jar",
+   "id": "mobsbegone",
+   "name": "MobsBeGone",
+   "version": "0.0.7",
+   "desc": "MobsBeGone let you control which entity should or shouldn't spawn in the world.",
+   "env": "",
+   "size": 9837
+  },
+  {
+   "file": "MoreCobblemonTweaks-fabric-1.3.3.jar",
+   "id": "more_cobblemon_tweaks",
+   "name": "MoreCobblemonTweaks",
+   "version": "1.3.3",
+   "desc": "A qol cobblemon client mod introducing multiselect, egg lore, and more!",
+   "env": "",
+   "size": 137626
+  },
+  {
+   "file": "MouseTweaks-fabric-mc1.21-2.26.jar",
+   "id": "mousetweaks",
+   "name": "Mouse Tweaks",
+   "version": "2.26",
+   "desc": "A mod that enhances the inventory management by adding various additional functions to the usual mouse buttons.",
+   "env": "client",
+   "size": 75984
+  },
+  {
+   "file": "NoChatRestrictions-Fabric-MC1.21.11-v1.0.0.jar",
+   "id": "nochatrestrictions",
+   "name": "No Chat Restrictions",
+   "version": "Fabric-MC1.21.11-v1.0.0",
+   "desc": "A mod dedicated to removing restrictions around the use of multiplayer features, including in-game chat.",
+   "env": "",
+   "size": 9907
+  },
+  {
+   "file": "Only.Bottle.Caps-1.3.0.jar",
+   "id": "obc",
+   "name": "Only Bottle Caps",
+   "version": "1.3.0",
+   "desc": "This is a mod to add bottle caps to the game",
+   "env": "",
+   "size": 250451
+  },
+  {
+   "file": "Ping-Wheel-1.12.2-fabric-1.21.1.jar",
+   "id": "pingwheel",
+   "name": "Ping Wheel",
+   "version": "1.12.2",
+   "desc": "Mark locations similar to the ping mechanism found in modern co-op multiplayer games.",
+   "env": "",
+   "size": 152703
+  },
+  {
+   "file": "Platform-fabric-1.21.1-1.3.3.jar",
+   "id": "platform",
+   "name": "Platform",
+   "version": "1.3.3",
+   "desc": "Cross-Platform library mod based on Architectury to access both Forge and Fabric APIs",
+   "env": "",
+   "size": 735744
+  },
+  {
+   "file": "PlayerAnimationLibFabric-1.1.6+mc.1.21.1.jar",
+   "id": "player_animation_library",
+   "name": "Player Animation Library",
+   "version": "1.1.6+mc.1.21.1",
+   "desc": "A library that allows mods to animate the player, in a way that doesn't conflict with other mods. (and much more!)",
+   "env": "",
+   "size": 1154772
+  },
+  {
+   "file": "ResourcePackOverrides-v21.1.0-1.21.1-Fabric.jar",
+   "id": "resourcepackoverrides",
+   "name": "Resource Pack Overrides",
+   "version": "21.1.0",
+   "desc": "Ensures important resource packs stay always active and helps clean up the pack selection screen.",
+   "env": "client",
+   "size": 80827
+  },
+  {
+   "file": "RoughlyEnoughItems-16.0.799-fabric.jar",
+   "id": "roughlyenoughitems",
+   "name": "Roughly Enough Items",
+   "version": "16.0.799",
+   "desc": "Clean and Customizable.",
+   "env": "",
+   "size": 2451799
+  },
+  {
+   "file": "SafePastures-1.1.1+1.21.1.jar",
+   "id": "safepastures",
+   "name": "Safe Pastures",
+   "version": "1.1.1+1.21.1",
+   "desc": "Making pastures safer for your precious pokemon.",
+   "env": "",
+   "size": 16518
+  },
+  {
+   "file": "ScalableLux-0.1.0.1+fabric.d0d58ab-all.jar",
+   "id": "scalablelux",
+   "name": "ScalableLux",
+   "version": "0.1.0.1+fabric.d0d58ab",
+   "desc": "Rewrites the light engine to fix lighting performance and lighting errors",
+   "env": "",
+   "size": 177266
+  },
+  {
+   "file": "Searchables-fabric-1.21.1-1.0.2.jar",
+   "id": "searchables",
+   "name": "Searchables",
+   "version": "1.0.2",
+   "desc": "A library mod to facilitate adding search bars with auto complete and search types.",
+   "env": "client",
+   "size": 79531
+  },
+  {
+   "file": "StackDeobfuscatorFabric-1.4.3+08e71cc.jar",
+   "id": "stackdeobfuscator",
+   "name": "StackDeobfuscator",
+   "version": "1.4.3+08e71cc",
+   "desc": "Deobfuscates stacktraces to yarn/quilt/mojang mappings",
+   "env": "",
+   "size": 321213
+  },
+  {
+   "file": "VanillaBackport-fabric-1.21.1-1.1.7.10.jar",
+   "id": "vanillabackport",
+   "name": "VanillaBackport",
+   "version": "1.1.7.10",
+   "desc": "Backporting Minecraft Features to previous versions!",
+   "env": "",
+   "size": 54994072
+  },
+  {
    "file": "accessories-fabric-1.1.0-beta.53+1.21.1.jar",
    "id": "accessories",
    "name": "Accessories",
@@ -8,6 +341,24 @@
    "desc": "A extendable and data-driven Accessory Mod for Minecraft",
    "env": "",
    "size": 1095802
+  },
+  {
+   "file": "accessories_compat_layer-fabric-0.1.12+1.21.1.jar",
+   "id": "accessories_compat_layer",
+   "name": "Accessories Compatibility Layer",
+   "version": "0.1.12",
+   "desc": "Modifies commonly used Accessory API's to work with Accessories, unifying a modpack under one Accessory API",
+   "env": "",
+   "size": 398321
+  },
+  {
+   "file": "advancementdisable-fabric-1.0.1+1.21.jar",
+   "id": "advancementdisable",
+   "name": "AdvancementDisable",
+   "version": "1.0.0",
+   "desc": "Disable mod advancements.",
+   "env": "",
+   "size": 430411
   },
   {
    "file": "architectury-13.0.8-fabric.jar",
@@ -28,13 +379,103 @@
    "size": 88425
   },
   {
-   "file": "balm-fabric-1.21.1-21.0.60.jar",
+   "file": "balm-fabric-1.21.1-21.0.63.jar",
    "id": "balm",
    "name": "Balm",
-   "version": "21.0.60",
+   "version": "21.0.63",
    "desc": "Abstraction Layer (but not really) for Blay's multiplatform mods",
    "env": "",
-   "size": 769488
+   "size": 809717
+  },
+  {
+   "file": "beatlamp-fabric-1.21.1-1.2.2-srvsync.jar",
+   "id": "beatlamp",
+   "name": "Beat Lamp",
+   "version": "1.2.2",
+   "desc": "Audio-reactive concert lighting, stage effects, 3D laser projectors, fog generators, and redstone signals synced to jukebox music in real time.  Features: - Beat Lamp: 9 reactive modes (Pulse, RGB, Sp",
+   "env": "",
+   "size": 555449
+  },
+  {
+   "file": "beautify-2.0.0+1.21.1.jar",
+   "id": "beautify",
+   "name": "Beautify",
+   "version": "2.0.0+1.21.1",
+   "desc": "Beautify adds lots of vanilla-styled ways to spice up your builds with custom models that'll fit right in to your houses etc.",
+   "env": "",
+   "size": 837607
+  },
+  {
+   "file": "better-pokedex-scanner-1.0.0.jar",
+   "id": "better_pokedex_scanner",
+   "name": "Better Pokédex Scanner",
+   "version": "1.0.0",
+   "desc": "Adds aspect detection to Pokédex scanner reticule",
+   "env": "",
+   "size": 350293
+  },
+  {
+   "file": "betterbeds-fabric-1.4.0.jar",
+   "id": "betterbeds",
+   "name": "Better Beds",
+   "version": "1.4.0",
+   "desc": "Changes the renderer of the bed to use block models instead of a block entity renderer!",
+   "env": "client",
+   "size": 39918
+  },
+  {
+   "file": "biomereplacer-2.1-hippo-fabric.jar",
+   "id": "biome_replacer",
+   "name": "Biome Replacer",
+   "version": "2.1-hippo",
+   "desc": "Small mod that replaces one biome with another, without affecting other parts of the generation.",
+   "env": "",
+   "size": 138694
+  },
+  {
+   "file": "brb-1.10.0-rc5+1.21.jar",
+   "id": "brb",
+   "name": "Better Recipe Book",
+   "version": "1.10.0-rc5+1.21",
+   "desc": "Adds some quality of life changes to the recipe book",
+   "env": "client",
+   "size": 1213168
+  },
+  {
+   "file": "c2me-fabric-mc1.21.1-0.4.0-alpha.0.23.jar",
+   "id": "c2me",
+   "name": "Concurrent Chunk Management Engine",
+   "version": "0.4.0-alpha.0.23+1.21.1",
+   "desc": "A Fabric mod designed to improve the chunk performance of Minecraft.",
+   "env": "",
+   "size": 3757044
+  },
+  {
+   "file": "capturexp-fabric-1.7.3-1.3.0.jar",
+   "id": "capture_xp",
+   "name": "Cobblemon Capture XP",
+   "version": "1.7.3-fabric-1.3.0",
+   "desc": "What if the Pokemon in your team could earn experience when you capture a Pokemon?",
+   "env": "",
+   "size": 22848
+  },
+  {
+   "file": "catchindicator-fabric-1.7.0.jar",
+   "id": "catchindicator",
+   "name": "Catch Indicator",
+   "version": "1.7.0",
+   "desc": "Shows a small indicator next to wild Pokémon names based on your Pokédex status (caught, seen, unknown).",
+   "env": "client",
+   "size": 318477
+  },
+  {
+   "file": "catchrate-display-fabric-2.8.22.jar",
+   "id": "catchrate-display",
+   "name": "Cobblemon Catch Rate Display",
+   "version": "2.8.22",
+   "desc": "Shows real-time catch rate percentages during Cobblemon battles. Displays ball effectiveness, status bonuses, and HP impact. Pure client-side mod — no server installation needed.",
+   "env": "client",
+   "size": 260470
   },
   {
    "file": "chipped-fabric-1.21.1-4.0.2.jar",
@@ -46,13 +487,22 @@
    "size": 15016830
   },
   {
-   "file": "cloth-config-15.0.130-fabric.jar",
+   "file": "cloth-config-15.0.140-fabric.jar",
    "id": "cloth-config",
    "name": "Cloth Config v15",
-   "version": "15.0.130",
+   "version": "15.0.140",
    "desc": "An API for config screens.",
    "env": "",
-   "size": 1144380
+   "size": 1157166
+  },
+  {
+   "file": "cobblecuisine-2.0.1-1.7.rc1.jar",
+   "id": "cobblecuisine",
+   "name": "CobbleCuisine",
+   "version": "2.0.1",
+   "desc": "Snacks and treats for your Cobblemon adventures!",
+   "env": "",
+   "size": 683115
   },
   {
    "file": "cobbledgacha-fabric-1.21.1-3.0.3.jar",
@@ -64,31 +514,31 @@
    "size": 1148291
   },
   {
-   "file": "CobbleDollars-fabric-2.0.0+Beta-5.1+1.21.1.jar",
-   "id": "cobbledollars",
-   "name": "CobbleDollars",
-   "version": "2.0.0+Beta-5.1+1.21.1",
-   "desc": "Accumulate CobbleDollars and spend it all at merchants!",
-   "env": "",
-   "size": 369528
-  },
-  {
    "file": "cobblemon-additions-4.3.0.jar",
    "id": "cobblemon-additions",
    "name": "Cobblemon Additions",
    "version": "4.3.0",
-   "desc": "A Datapack turned Mod that adds villages with Pokemon Village/City variants - Originally made for the Brocraft server.\n\nThis will spawn in a variety of structures within the villages as well. We are planning on adding rare structures!",
+   "desc": "A Datapack turned Mod that adds villages with Pokemon Village/City variants - Originally made for the Brocraft server.\n\nThis will spawn in a variety of structures within the villages as well. We are p",
    "env": "",
    "size": 3198962
   },
   {
-   "file": "Cobblemon-fabric-1.7.3+1.21.1.jar",
-   "id": "cobblemon",
-   "name": "Cobblemon",
-   "version": "1.7.3+1.21.1",
-   "desc": "Adds Pokémon to the world, letting you find, battle, capture, and evolve them.",
+   "file": "cobblemon-battle-extras-fabric-1.13.45.jar",
+   "id": "cobblemon-battle-extras",
+   "name": "Cobblemon Battle Extras",
+   "version": "1.13.45",
+   "desc": "Enhance your Cobblemon battles with a comprehensive suite of quality-of-life improvements and informative displays. As well as enabling keyboard/controller support for battles.",
    "env": "",
-   "size": 135801550
+   "size": 1515972
+  },
+  {
+   "file": "cobblemon-battle-positions-1.1.3.jar",
+   "id": "cobblemonbattlepositions",
+   "name": "Cobblemon Battle Positions",
+   "version": "1.1.2",
+   "desc": "Define custom Pokemon positions for NPC battles and PVP duels. Create stadium-style arenas with marker blocks!",
+   "env": "",
+   "size": 58572
   },
   {
    "file": "cobblemon_minimons-1.2.6.jar",
@@ -100,6 +550,15 @@
    "size": 472330
   },
   {
+   "file": "cobblemonraiddens-fabric-0.11.3+1.21.1.jar",
+   "id": "cobblemonraiddens",
+   "name": "Cobblemon Raid Dens",
+   "version": "0.11.3+1.21.1",
+   "desc": "Introduces raid dens to Minecraft!",
+   "env": "",
+   "size": 2690197
+  },
+  {
    "file": "cobblenav-fabric-2.3.3.jar",
    "id": "cobblenav",
    "name": "Cobblenav",
@@ -109,13 +568,13 @@
    "size": 1090821
   },
   {
-   "file": "Cobbreeding-fabric-2.2.2.jar",
-   "id": "cobbreeding",
-   "name": "Cobbreeding",
-   "version": "2.2.2",
-   "desc": "Adds Pokémon breeding to Cobblemon!",
+   "file": "comforts-fabric-9.0.5+1.21.1.jar",
+   "id": "comforts",
+   "name": "Comforts",
+   "version": "9.0.5+1.21.1",
+   "desc": "Adds sleeping bags and hammocks for, respectively, portability and turning day to night, without setting new spawns.\nComes in 16 different colors!",
    "env": "",
-   "size": 475560
+   "size": 914494
   },
   {
    "file": "complete-cobblemon-collection-myths-and-legends-compat-2.1.0.jar",
@@ -127,40 +586,202 @@
    "size": 18494181
   },
   {
-   "file": "fabric-api-0.116.13+1.21.1.jar",
-   "id": "fabric-api",
-   "name": "Fabric API",
-   "version": "0.116.13+1.21.1",
-   "desc": "Core API module providing key hooks and intercompatibility features.",
+   "file": "configurable-3.5.2+1.21.1-fabric.jar",
+   "id": "configurable",
+   "name": "Configurable",
+   "version": "3.5.2",
+   "desc": "Config library that allows decentralised settings in a mod",
    "env": "",
-   "size": 2427135
+   "size": 545247
   },
   {
-   "file": "ForgeConfigAPIPort-v21.1.6-1.21.1-Fabric.jar",
-   "id": "forgeconfigapiport",
-   "name": "Forge Config API Port",
-   "version": "21.1.6",
-   "desc": "Provides NeoForge's & Forge's config systems to other modding ecosystems. Designed for a multi-loader architecture.",
+   "file": "continuity-3.0.0+1.21.jar",
+   "id": "continuity",
+   "name": "Continuity",
+   "version": "3.0.0+1.21",
+   "desc": "Continuity is a Fabric mod that allows resource packs that use the OptiFine connected textures format, OptiFine emissive textures format (only for blocks and item models), or OptiFine custom block lay",
+   "env": "client",
+   "size": 1014044
+  },
+  {
+   "file": "customsplashscreen-2.2.0.jar",
+   "id": "customsplashscreen",
+   "name": "Custom Splash Screen",
+   "version": "2.2.0",
+   "desc": "Change minecraft's loading screen to your liking! Completely configurable!",
+   "env": "client",
+   "size": 660554
+  },
+  {
+   "file": "defaultoptions-fabric-1.21.1-21.1.7.jar",
+   "id": "defaultoptions",
+   "name": "Default Options",
+   "version": "21.1.7",
+   "desc": "A way for modpacks to ship a default (key) configuration without having to include an options.txt file. Also allows local options from any mod .cfg file.",
    "env": "",
-   "size": 633065
+   "size": 105044
+  },
+  {
+   "file": "entity_model_features-3.2.4-1.21-fabric.jar",
+   "id": "entity_model_features",
+   "name": "Entity Model Features",
+   "version": "3.2.4",
+   "desc": "This is an expansion of the ETF mod, it adds support for OptiFine format Custom Entity Model (CEM) resource packs.\nWhile still allowing you to disable this to use a different model mod :)",
+   "env": "client",
+   "size": 565280
+  },
+  {
+   "file": "entity_texture_features_1.21-fabric-7.1.jar",
+   "id": "entity_texture_features",
+   "name": "Entity Texture Features",
+   "version": "7.1",
+   "desc": "Adds support for resource-pack driven features for entity textures including some OptiFine features\nSupports OptiFine:\n - Random & Custom textures\n - Emissive textures\nWith more features such as:\n - B",
+   "env": "client",
+   "size": 745421
+  },
+  {
+   "file": "entityculling-fabric-1.10.5-mc1.21.1.jar",
+   "id": "entityculling",
+   "name": "EntityCulling",
+   "version": "1.10.5",
+   "desc": "This mod uses async path-tracing to hide Tiles/Entities that are not visible.",
+   "env": "",
+   "size": 1595131
+  },
+  {
+   "file": "fabric-api-0.116.14+1.21.1.jar",
+   "id": "fabric-api",
+   "name": "Fabric API",
+   "version": "0.116.14+1.21.1",
+   "desc": "Core API module providing key hooks and intercompatibility features.",
+   "env": "",
+   "size": 2451978
+  },
+  {
+   "file": "fabric-language-kotlin-1.13.13+kotlin.2.4.10.jar",
+   "id": "fabric-language-kotlin",
+   "name": "Fabric Language Kotlin",
+   "version": "1.13.13+kotlin.2.4.10",
+   "desc": "Fabric language module for Kotlin.",
+   "env": "",
+   "size": 8076363
+  },
+  {
+   "file": "ferritecore-7.0.3-fabric.jar",
+   "id": "ferritecore",
+   "name": "FerriteCore",
+   "version": "7.0.3",
+   "desc": "Reduces memory usage",
+   "env": "",
+   "size": 123450
+  },
+  {
+   "file": "fightorflight-fabric-0.10.9.jar",
+   "id": "fightorflight",
+   "name": "Cobblemon Fight or Flight Fabric",
+   "version": "0.10.9",
+   "desc": "Makes Cobblemon run away or fight back in response to a player attack or failed capture.",
+   "env": "",
+   "size": 1424525
+  },
+  {
+   "file": "forgivingvoid-fabric-1.21.1-21.1.7.jar",
+   "id": "forgivingvoid",
+   "name": "Forgiving Void",
+   "version": "21.1.7",
+   "desc": "Makes the void hate you a little less (and vice-versa). Fall down and come back out on top.",
+   "env": "",
+   "size": 78531
+  },
+  {
+   "file": "fusion-1.2.12-fabric-mc1.21.jar",
+   "id": "fusion",
+   "name": "Fusion",
+   "version": "1.2.12",
+   "desc": "Fusion allows resource packs to use additional texture and model types such as connected textures!",
+   "env": "",
+   "size": 515411
+  },
+  {
+   "file": "fzzy_config-0.7.6+1.21.jar",
+   "id": "fzzy_config",
+   "name": "Fzzy Config",
+   "version": "0.7.6+1.21",
+   "desc": "Configuration engine with automatic GUI generation, client-server syncing, powerful validation and error handling, and much more.",
+   "env": "",
+   "size": 2365335
   },
   {
    "file": "geckolib-fabric-1.21.1-4.9.2.jar",
    "id": "geckolib",
    "name": "GeckoLib 4",
    "version": "4.9.2",
-   "desc": "GeckoLib is an animation engine for Minecraft Mods, with support for complex 3D keyframe-based animations, 30+ easings, concurrent animation support, sound and particle keyframes, event keyframes, and more.",
+   "desc": "GeckoLib is an animation engine for Minecraft Mods, with support for complex 3D keyframe-based animations, 30+ easings, concurrent animation support, sound and particle keyframes, event keyframes, and",
    "env": "",
    "size": 660416
   },
   {
-   "file": "Gts-2.5.1-fabric.jar",
-   "id": "gts",
-   "name": "Cobblemon GTS",
-   "version": "2.5.1",
-   "desc": "A Global Trading System mod made for Cobblemon to allow player to player sales.",
+   "file": "globalpacks-fabric-1.21.1-21.0.6.jar",
+   "id": "globalpacks",
+   "name": "Global Data- & Resourcepacks",
+   "version": "21.0.6",
+   "desc": "This is an example description! Tell everyone what your mod is about!",
    "env": "",
-   "size": 1386494
+   "size": 394707
+  },
+  {
+   "file": "handcrafted-fabric-1.21.1-4.0.3.jar",
+   "id": "handcrafted",
+   "name": "Handcrafted",
+   "version": "4.0.3",
+   "desc": "Epic Furniture mod!",
+   "env": "",
+   "size": 7127377
+  },
+  {
+   "file": "highlight-fabric-1.21-3.0.0.jar",
+   "id": "highlight",
+   "name": "Highlight",
+   "version": "3.0.0",
+   "desc": "Highlight changes certain vanilla blocks from using ridgid selection/highlight shapes into have more defined ones with angles.",
+   "env": "",
+   "size": 457352
+  },
+  {
+   "file": "huge-structure-blocks-fabric-1.1.6.jar",
+   "id": "hugestructureblocks",
+   "name": "Huge Structure Blocks",
+   "version": "1.1.6",
+   "desc": "Structure blocks. But bigger.",
+   "env": "",
+   "size": 100230
+  },
+  {
+   "file": "infinite-music-0.4.6.jar",
+   "id": "infinite-music",
+   "name": "Infinite Music",
+   "version": "0.4.6",
+   "desc": "Removes the delay between music tracks.",
+   "env": "client",
+   "size": 45913
+  },
+  {
+   "file": "interactic-0.2.3+1.21.jar",
+   "id": "interactic",
+   "name": "Interactic",
+   "version": "0.2.3+1.21",
+   "desc": "Refined item interactions - fancy animations, throwing, enhanced pickup and more",
+   "env": "",
+   "size": 118011
+  },
+  {
+   "file": "iris-fabric-1.8.14-beta.1+mc1.21.1.jar",
+   "id": "iris",
+   "name": "Iris",
+   "version": "1.8.14-beta.1+mc1.21.1",
+   "desc": "A modern shaders mod for Minecraft intended to be compatible with existing OptiFine shader packs",
+   "env": "client",
+   "size": 2791343
   },
   {
    "file": "journeymap-fabric-1.21.1-6.0.0.jar",
@@ -172,6 +793,15 @@
    "size": 4164427
   },
   {
+   "file": "krypton-0.2.8.jar",
+   "id": "krypton",
+   "name": "Krypton",
+   "version": "0.2.8",
+   "desc": "A Fabric mod that optimizes the Minecraft networking stack and entity tracker.",
+   "env": "",
+   "size": 161045
+  },
+  {
    "file": "legendarymonuments-fabric-1.21.1-8.0.3.jar",
    "id": "legendarymonuments",
    "name": "Legendary Monuments",
@@ -179,6 +809,33 @@
    "desc": "Adds special spawning methods for Legendaries and Mythicals (Zacian, Zamazenta, Reshiram, Zekrom, Kyurem, Hoopa, Cosmog, Keldeo, Regigigas, All Regis, Cobalion...",
    "env": "",
    "size": 16595316
+  },
+  {
+   "file": "lenientdeath-1.2.5+1.21.1.jar",
+   "id": "lenientdeath",
+   "name": "Lenient Death",
+   "version": "1.2.5+1.21.1",
+   "desc": "Server-sided Fabric & Quilt mod to make death less frustrating.",
+   "env": "",
+   "size": 920915
+  },
+  {
+   "file": "libjf-3.17.5.jar",
+   "id": "libjf",
+   "name": "LibJF",
+   "version": "3.17.5",
+   "desc": "Library mod by JFronny",
+   "env": "",
+   "size": 1282450
+  },
+  {
+   "file": "lithium-fabric-0.15.4+mc1.21.1.jar",
+   "id": "lithium",
+   "name": "Lithium",
+   "version": "0.15.4+mc1.21.1",
+   "desc": "Lithium is a free and open-source optimization mod for Minecraft which makes a wide range of performance improvements to the game.",
+   "env": "",
+   "size": 797454
   },
   {
    "file": "lithostitched-1.7.12-fabric-21.1.jar",
@@ -194,9 +851,18 @@
    "id": "mega_showdown",
    "name": "Cobblemon:Mega Showdown",
    "version": "1.8.4+1.7.3+1.21.1",
-   "desc": "Adding mega evolutions, z-moves, teralization, dynamax, ultra burst and fusions to the game Features - Cosmetics - All form changes - Ridding supported - All 48 megas - Accessories support - Adds primal's - Adds tera gimmik - Adds mega gimmik - Adds z moves gimmik - Adds dynamax gimmik - Adds ultra ",
+   "desc": "Adding mega evolutions, z-moves, teralization, dynamax, ultra burst and fusions to the game Features - Cosmetics - All form changes - Ridding supported - All 48 megas - Accessories support - Adds prim",
    "env": "",
    "size": 17213370
+  },
+  {
+   "file": "midnightlib-1.7.5-fabric+1.21.1.jar",
+   "id": "midnightlib",
+   "name": "MidnightLib",
+   "version": "1.7.5",
+   "desc": "Common Library for Team MidnightDust's mods.",
+   "env": "",
+   "size": 62853
   },
   {
    "file": "missingmons-cobblemon-3.6.1.jar",
@@ -208,6 +874,96 @@
    "size": 3540078
   },
   {
+   "file": "moar-concrete-1.3.1.jar",
+   "id": "moarconcrete",
+   "name": "Moar Concrete",
+   "version": "1.3.1",
+   "desc": "Adds moar concrete - specifically, slabs, stairs, walls, fences & gates, bricks, panels and buttons. Made (badly) by McJamweasel",
+   "env": "",
+   "size": 777538
+  },
+  {
+   "file": "modernfix-fabric-5.25.1+mc1.21.1.jar",
+   "id": "modernfix",
+   "name": "ModernFix",
+   "version": "5.25.1+mc1.21.1",
+   "desc": "Egregious, yet effective performance improvements for modern Minecraft",
+   "env": "",
+   "size": 471258
+  },
+  {
+   "file": "modmenu-11.0.4.jar",
+   "id": "modmenu",
+   "name": "Mod Menu",
+   "version": "11.0.4",
+   "desc": "Adds a mod menu to view the list of mods you have installed.",
+   "env": "client",
+   "size": 973059
+  },
+  {
+   "file": "moreculling-fabric-1.21.1-1.0.8.jar",
+   "id": "moreculling",
+   "name": "More Culling",
+   "version": "1.0.8",
+   "desc": "Processes main resources.",
+   "env": "client",
+   "size": 332100
+  },
+  {
+   "file": "musicnotification-fabric-3.0.0+mc1.21.1.jar",
+   "id": "musicnotification",
+   "name": "MusicNotification",
+   "version": "3.0.0",
+   "desc": "Add notifications when music is played in the game with info about the track being played. And play music any time you want.",
+   "env": "client",
+   "size": 139713
+  },
+  {
+   "file": "neruina-3.3.3+1.21.1-fabric.jar",
+   "id": "neruina",
+   "name": "Neruina",
+   "version": "3.3.3",
+   "desc": "This is a mod that prevents ticking entity and ticking block entity / tile entity crashes from bricking worlds.",
+   "env": "",
+   "size": 860092
+  },
+  {
+   "file": "nethermap-4.0.0-1.21.1.jar",
+   "id": "nethermap",
+   "name": "Better Nether Map",
+   "version": "4.0.0-1.21.1",
+   "desc": "Makes maps work better in the Nether and all other cave dimensions.",
+   "env": "",
+   "size": 21464
+  },
+  {
+   "file": "netherportalfix-fabric-1.21.1-21.1.3.jar",
+   "id": "netherportalfix",
+   "name": "NetherPortalFix",
+   "version": "21.1.3",
+   "desc": "Ensures correct destinations when travelling back and forth through Nether Portals in Multiplayer.",
+   "env": "",
+   "size": 213294
+  },
+  {
+   "file": "notenoughanimations-fabric-1.12.4-mc1.21.1.jar",
+   "id": "notenoughanimations",
+   "name": "NotEnoughAnimations",
+   "version": "1.12.4",
+   "desc": "Adding and improving animations in Third-Person.",
+   "env": "",
+   "size": 1948132
+  },
+  {
+   "file": "notenoughcrashes-fabric-4.4.9+1.21.1.jar",
+   "id": "notenoughcrashes",
+   "name": "Not Enough Crashes",
+   "version": "4.4.9+1.21.1",
+   "desc": "Improves crashes in Minecraft - allows returning to title screen, blaming causing mods, and more.",
+   "env": "",
+   "size": 601087
+  },
+  {
    "file": "owo-lib-0.12.15.4+1.21.jar",
    "id": "owo",
    "name": "oωo",
@@ -215,6 +971,78 @@
    "desc": "yes its bad i know thanks",
    "env": "",
    "size": 1183559
+  },
+  {
+   "file": "packetfixer-3.3.1-1.20.5-1.21.X-merged.jar",
+   "id": "packetfixer",
+   "name": "Packet Fixer",
+   "version": "3.3.1",
+   "desc": "A simple mod to solve various problems with packets/NBT's.",
+   "env": "",
+   "size": 46623
+  },
+  {
+   "file": "paginatedadvancements-2.5.1.jar",
+   "id": "paginatedadvancements",
+   "name": "Paginated Advancements",
+   "version": "2.5.1",
+   "desc": "Advancement Screen, but better",
+   "env": "client",
+   "size": 71859
+  },
+  {
+   "file": "particle_core-0.3.3+1.21.jar",
+   "id": "particle_core",
+   "name": "Particle Core",
+   "version": "0.3.3+1.21",
+   "desc": "Particle optimizations. Particle culling, rendering optimization, and configurable disabling of particles.",
+   "env": "client",
+   "size": 147812
+  },
+  {
+   "file": "particlerain-4.0.0-beta.10+1.21.1-fabric.jar",
+   "id": "particlerain",
+   "name": "Particle Rain",
+   "version": "4.0.0-beta.10",
+   "desc": "Replaces weather with prettier particle effects",
+   "env": "client",
+   "size": 608651
+  },
+  {
+   "file": "particular-1.21.1-Fabric-1.5.5.jar",
+   "id": "particular",
+   "name": "Particular Reforged",
+   "version": "1.5.5",
+   "desc": "Particular is a mod that enhances Minecraft's ambience with many hand-crafted visual effects.",
+   "env": "",
+   "size": 285813
+  },
+  {
+   "file": "pastureLoot-1.0.5+1.21.1.jar",
+   "id": "pasture-loot",
+   "name": "PastureLoot",
+   "version": "1.0.5+1.21.1",
+   "desc": "",
+   "env": "",
+   "size": 45871
+  },
+  {
+   "file": "playerxp-fabric-1.0.9+1.21.1.jar",
+   "id": "playerxp",
+   "name": "PlayerXP",
+   "version": "1.0.9+1.21.1",
+   "desc": "Earn player xp for all your enchanting needs when winning those battles!",
+   "env": "",
+   "size": 10818
+  },
+  {
+   "file": "pokeblocks-1.4.0-1.21.1.jar",
+   "id": "pokeblocks",
+   "name": "Pokeblocks",
+   "version": "1.4.0-1.21.1",
+   "desc": "Add cool blocks to the game",
+   "env": "",
+   "size": 1606467
   },
   {
    "file": "rctapi-fabric-1.21.1-0.15.2-beta.jar",
@@ -230,9 +1058,36 @@
    "id": "rctmod",
    "name": "Radical Cobblemon Trainers",
    "version": "0.18.1-beta",
-   "desc": "Over 1500 unique and challenging trainers, from the Pokemon ROM hacks Radical Red (v3.02) and Unbound (v2.0.3.2) as well as the main series games Brilliant Diamond/Shining Pearl, that will spawn naturally in your world.",
+   "desc": "Over 1500 unique and challenging trainers, from the Pokemon ROM hacks Radical Red (v3.02) and Unbound (v2.0.3.2) as well as the main series games Brilliant Diamond/Shining Pearl, that will spawn natur",
    "env": "",
    "size": 6757956
+  },
+  {
+   "file": "rechiseled-1.2.4-fabric-mc1.21.jar",
+   "id": "rechiseled",
+   "name": "Rechiseled",
+   "version": "1.2.4",
+   "desc": "Rechiseled allows you to exchange between various decorative blocks!",
+   "env": "",
+   "size": 11913849
+  },
+  {
+   "file": "reeses-sodium-options-fabric-2.2.3+mc1.21.1.jar",
+   "id": "reeses-sodium-options",
+   "name": "Reese's Sodium Options",
+   "version": "2.2.3+mc1.21.1",
+   "desc": "Replaces Sodium's Options Screen",
+   "env": "client",
+   "size": 259211
+  },
+  {
+   "file": "repurposed_structures-7.5.21+1.21.1-fabric.jar",
+   "id": "repurposed_structures",
+   "name": "Repurposed Structures",
+   "version": "7.5.21+1.21.1-fabric",
+   "desc": "Adds more variations of vanilla structures and features!",
+   "env": "",
+   "size": 8202318
   },
   {
    "file": "resourcefullib-fabric-1.21-3.0.12.jar",
@@ -242,6 +1097,33 @@
    "desc": "Library Mod by Team Resourceful",
    "env": "",
    "size": 485586
+  },
+  {
+   "file": "respackopts-4.14.0+1.21.1.4.jar",
+   "id": "respackopts",
+   "name": "Resource Pack Options",
+   "version": "4.14.0+1.21.1.4",
+   "desc": "Config menus for resource packs",
+   "env": "",
+   "size": 557358
+  },
+  {
+   "file": "sit.-1.2.3.2+1.21-1.21.1.jar",
+   "id": "sit-oth3r",
+   "name": "Sit!",
+   "version": "1.2.3.2+1.21-1.21.1",
+   "desc": "Adds sitting to minecraft! Endless customizability for hand restrictions and sittable blocks.  Players can have their own sitting settings when using the Sit! client on the server!",
+   "env": "",
+   "size": 1141532
+  },
+  {
+   "file": "sodium-fabric-0.8.12+mc1.21.1.jar",
+   "id": "sodium",
+   "name": "Sodium",
+   "version": "0.8.12+mc1.21.1",
+   "desc": "Sodium is a powerful rendering engine for Minecraft which greatly improves frame rates and micro-stutter, while fixing many graphical issues",
+   "env": "client",
+   "size": 1573180
   },
   {
    "file": "sophisticatedbackpacks-1.21.1-3.23.4.3.106.jar",
@@ -262,112 +1144,184 @@
    "size": 2996065
   },
   {
-   "file": "tmcraft-1.4.19+1.7.3.jar",
-   "id": "tmcraft",
-   "name": "TMCraft",
-   "version": "1.4.19+1.7.3",
-   "desc": "코블몬 기술머신(TM) 추가 모드 — 제작대로 기술머신을 만들어 포켓몬에게 기술을 가르칠 수 있어요",
+   "file": "sophisticatedstorage-1.21.1-1.3.7.9.139.jar",
+   "id": "sophisticatedstorage",
+   "name": "Sophisticated Storage",
+   "version": "1.21.1-1.3.7.9.139",
+   "desc": "Fancy and functional storage containers.",
    "env": "",
-   "size": 6505565
+   "size": 1670672
   },
   {
-   "file": "waystones-fabric-1.21.1-21.1.35.jar",
-   "id": "waystones",
-   "name": "Waystones",
-   "version": "21.1.35",
-   "desc": "Teleport back to activated waystones. For Survival, Adventure or Servers.",
+   "file": "sound-physics-remastered-fabric-1.21.1-1.5.1.jar",
+   "id": "sound_physics_remastered",
+   "name": "Sound Physics Remastered",
+   "version": "1.21.1-1.5.1",
+   "desc": "Provides realistic sound attenuation, reverberation, and absorption through blocks.",
    "env": "",
-   "size": 1186038
+   "size": 205671
   },
   {
-   "file": "sodium-fabric-0.6.13+mc1.21.1.jar",
-   "id": "sodium",
-   "name": "Sodium",
-   "version": "0.6.13+mc1.21.1",
-   "desc": "화면 그리는 속도를 크게 올려서 렉을 줄여요 (게임 화면 전용)",
-   "env": "",
-   "size": 1297761
-  },
-  {
-   "file": "entityculling-fabric-1.11.3-mc1.21.1.jar",
-   "id": "entityculling",
-   "name": "Entity Culling",
-   "version": "1.11.3",
-   "desc": "벽 뒤에 가려서 안 보이는 포켓몬·상자 등은 그리지 않아서 렉을 줄여요 (게임 화면 전용)",
-   "env": "",
-   "size": 1519243
-  },
-  {
-   "file": "iris-fabric-1.8.8+mc1.21.1.jar",
-   "id": "iris",
-   "name": "Iris",
-   "version": "1.8.8+mc1.21.1",
-   "desc": "셰이더(그림자·빛 효과)를 쓸 수 있게 해 줘요. Sodium 0.6과 짝이에요 (게임 화면 전용)",
-   "env": "",
-   "size": 2690177
+   "file": "soundsbegone-fabric-1.5.2+mc1.21.jar",
+   "id": "soundsbegone",
+   "name": "SoundsBeGone",
+   "version": "1.5.2",
+   "desc": "Allows you to permanently disable specific sounds you don't like. Perfect for people with Misophonia!",
+   "env": "client",
+   "size": 6151935
   },
   {
    "file": "spawnnotification-fabric-1.7.3-2.3.0.jar",
    "id": "spawn_notification",
    "name": "Spawn Notification",
    "version": "1.7.3-fabric-2.3.0",
-   "desc": "이로치·전설 포켓몬이 나타나거나 잡혔을 때 채팅 알림을 보여 줘요",
+   "desc": "What if the game let you know about important spawns?",
    "env": "",
    "size": 244216
   },
   {
+   "file": "supermartijn642configlib-1.1.8-fabric-mc1.21.jar",
+   "id": "supermartijn642configlib",
+   "name": "SuperMartijn642's Config Lib",
+   "version": "1.1.8",
+   "desc": "Config Lib makes dealing with config files just a bit easier.",
+   "env": "",
+   "size": 206993
+  },
+  {
+   "file": "supermartijn642corelib-1.1.21-fabric-mc1.21.jar",
+   "id": "supermartijn642corelib",
+   "name": "SuperMartijn642's Core Lib",
+   "version": "1.1.21",
+   "desc": "SuperMartijn642's Core Lib adds lots of basic implementations for guis that allow for similar code between Minecraft 1.12, 1.14, 1.15, and 1.16!",
+   "env": "",
+   "size": 616830
+  },
+  {
    "file": "timcore-fabric-1.7.3-1.32.0.jar",
    "id": "tim_core",
-   "name": "TimCore",
+   "name": "Tim Core",
    "version": "1.7.3-fabric-1.32.0",
-   "desc": "Spawn Notification이 쓰는 기본 라이브러리예요",
+   "desc": "What if my Cobblemon mods worked without a bunch of copy/pasting?",
    "env": "",
    "size": 304444
   },
   {
-   "file": "pokeblocks-1.4.0-1.21.1.jar",
-   "id": "pokeblocks",
-   "name": "Pokeblocks",
-   "version": "1.4.0-1.21.1",
-   "desc": "포켓몬 인형·블록 (인형 뽑기 기계 Plush-O-Matic 결과물)",
+   "file": "tmcraft-1.4.19+1.7.3.jar",
+   "id": "tmcraft",
+   "name": "TM Craft",
+   "version": "1.4.19+1.7.3",
+   "desc": "Cobblemon side mod that adds TMs with crafting recipes",
    "env": "",
-   "size": 1606467
+   "size": 6505565
+  },
+  {
+   "file": "toms_storage_fabric-1.21-2.3.0.jar",
+   "id": "toms_storage",
+   "name": "Tom's Simple Storage Mod",
+   "version": "2.3.0",
+   "desc": "Simple storage mod for Minecraft",
+   "env": "",
+   "size": 1962781
+  },
+  {
+   "file": "tooltipfix-1.1.1-1.20.jar",
+   "id": "tooltipfix",
+   "name": "ToolTip Fix",
+   "version": "1.1.1-1.20",
+   "desc": "Fixes ToolTips from running off the screen",
+   "env": "client",
+   "size": 12432
+  },
+  {
+   "file": "trinkets-3.10.0.jar",
+   "id": "trinkets",
+   "name": "Trinkets",
+   "version": "3.10.0",
+   "desc": "Adds a data-driven accessory system to Minecraft",
+   "env": "",
+   "size": 272944
+  },
+  {
+   "file": "villagerconfig-fabric-4.5.4+1.21.1.jar",
+   "id": "villagerconfig",
+   "name": "VillagerConfig",
+   "version": "4.5.4",
+   "desc": "A mod to completely customize villagers.",
+   "env": "",
+   "size": 355303
+  },
+  {
+   "file": "waystones-fabric-1.21.1-21.1.37.jar",
+   "id": "waystones",
+   "name": "Waystones",
+   "version": "21.1.37",
+   "desc": "Teleport back to activated waystones. For Survival, Adventure or Servers.",
+   "env": "",
+   "size": 1226801
+  },
+  {
+   "file": "xaerominimap-fabric-1.21.1-26.4.2.jar",
+   "id": "xaerominimap",
+   "name": "Xaero's Minimap",
+   "version": "26.4.2",
+   "desc": "The most vanilla-looking minimap for Minecraft.",
+   "env": "",
+   "size": 2233608
+  },
+  {
+   "file": "xaeroworldmap-fabric-1.21.1-1.44.2.jar",
+   "id": "xaeroworldmap",
+   "name": "Xaero's World Map",
+   "version": "1.44.2",
+   "desc": "A self-writing fullscreen map which also works as an add-on to Xaero's Minimap.",
+   "env": "",
+   "size": 1448218
   },
   {
    "file": "xercapaint-1.21.1-2.0.1.jar",
    "id": "xercapaint",
    "name": "Joy of Painting",
    "version": "1.21.1-2.0.1",
-   "desc": "이젤과 캔버스로 직접 그림을 그려 벽에 걸 수 있어요",
+   "desc": "",
    "env": "",
    "size": 439469
   },
   {
-   "file": "DAP.ur.Homie.-3.0.1.jar",
-   "id": "coopmoves",
-   "name": "DAP ur Homie!",
-   "version": "3.0.1",
-   "desc": "친구랑 주먹인사(DAP) 같은 동작을 함께 할 수 있어요",
+   "file": "yet_another_config_lib_v3-3.8.2+1.21.1-fabric.jar",
+   "id": "yet_another_config_lib_v3",
+   "name": "YetAnotherConfigLib",
+   "version": "3.8.2+1.21.1-fabric",
+   "desc": "YetAnotherConfigLib (yacl) is just that. A builder-based configuration library for Minecraft.",
    "env": "",
-   "size": 9108875
+   "size": 1131265
   },
   {
-   "file": "PlayerAnimationLibFabric-1.1.6+mc.1.21.1.jar",
-   "id": "player_animation_library",
-   "name": "PlayerAnimationLib",
-   "version": "1.1.6+mc.1.21.1",
-   "desc": "DAP 동작을 보여 주는 라이브러리예요",
+   "file": "zamega-fabric-1.7.3.jar",
+   "id": "zamega",
+   "name": "zamega",
+   "version": "1.7.3",
+   "desc": "Adds All Megas from Pokemon Legends ZA into Cobblemon! (MSD Required)",
    "env": "",
-   "size": 1154772
+   "size": 2387420
   },
   {
-   "file": "beatlamp-fabric-1.21.1-1.2.2.jar",
-   "id": "beatlamp",
-   "name": "Beat Lamp",
-   "version": "1.2.2",
-   "desc": "공연 무대 조명이 음악에 맞춰 움직여요",
+   "file": "zfastnoise-1.0.13+1.21.jar",
+   "id": "zfastnoise",
+   "name": "Fast Noise",
+   "version": "1.0.13+1.21",
+   "desc": "Vanilla worldgen optimization mod",
    "env": "",
-   "size": 560028
+   "size": 38857
+  },
+  {
+   "file": "zoomify-2.15.2+1.21.1.jar",
+   "id": "zoomify",
+   "name": "Zoomify",
+   "version": "2.15.2+1.21.1",
+   "desc": "A zoom mod with infinite customizability.",
+   "env": "client",
+   "size": 872937
   }
  ],
  "configs": null,
