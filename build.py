@@ -432,7 +432,8 @@ def main():
     if not zip_url.startswith("https://"):
         zip_url = "https://github.com/" + os.environ.get("GITHUB_REPOSITORY", "yyavec/mod-site") + "/releases/latest/download/mods.zip"
     install = {
-        "loader": loader, "mc": ver, "mods": zip_url, "config": curl if cfg else "",
+        "loader": loader, "mc": ver, "mods": theme.get("install_mods") or zip_url,
+        "config": theme.get("install_config") or (curl if cfg else ""),  # 11-30 코블버스: 릴리스 cv의 묶음
         "server": {"name": conf.get("SERVER_NAME", "") or "노천극장", "address": addr},
         "profileName": theme.get("profile_name") or ("🐸 " + (conf.get("SERVER_NAME", "") or "노천극장")),
         "folder": theme.get("game_folder") or "nochen-server",
