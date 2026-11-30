@@ -1252,24 +1252,6 @@
    "size": 1226801
   },
   {
-   "file": "xaerominimap-fabric-1.21.1-26.4.2.jar",
-   "id": "xaerominimap",
-   "name": "Xaero's Minimap",
-   "version": "26.4.2",
-   "desc": "The most vanilla-looking minimap for Minecraft.",
-   "env": "",
-   "size": 2233608
-  },
-  {
-   "file": "xaeroworldmap-fabric-1.21.1-1.44.2.jar",
-   "id": "xaeroworldmap",
-   "name": "Xaero's World Map",
-   "version": "1.44.2",
-   "desc": "A self-writing fullscreen map which also works as an add-on to Xaero's Minimap.",
-   "env": "",
-   "size": 1448218
-  },
-  {
    "file": "xercapaint-1.21.1-2.0.1.jar",
    "id": "xercapaint",
    "name": "Joy of Painting",
