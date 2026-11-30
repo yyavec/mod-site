@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<script src="assets/admin.js"></script>
+<script>
+// 11-30 주인님: 코블버스 이사 소식이 사이트 맨 처음. 한 번 보면 그 창에서는 홈이 다시 여기로 보내지 않는다
+try{sessionStorage.setItem("mv-done","1");}catch(e){}
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>코블버스 이사 · 노천극장 놀이터</title>
+<meta name="description" content="노천극장 놀이터가 코블버스(COBBLEVERSE)로 이사했어요. 모드를 새로 받고 새 집에서 만나요.">
+<meta property="og:title" content="우린 코블버스로 이사했습니다!!">
+<meta property="og:image" content="assets/final/stadium.webp">
+<meta name="theme-color" content="#0b0820">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@2.40.3/dist/galmuri.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;800;900&display=swap">
+<style>
+:root{
+  color-scheme:dark;
+  --bg:#0b0820; --bg-2:#141033; --card:rgba(255,255,255,.06); --line:rgba(255,255,255,.12);
+  --text:#f7f4ff; --text-2:#c4bce0; --text-3:#8a82a8;
+  --gold:#ffcb05; --pink:#ff6fb5; --sky:#5ccfff; --mint:#5fe0a8; --violet:#a970ff;
+  --font:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  --latin:"Lexend",var(--font); --pixel:"Galmuri11",var(--font);
+  --gut:clamp(16px,4vw,40px);
+}
+*{box-sizing:border-box}
+html{background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--text);font:400 16px/1.6 var(--font);-webkit-font-smoothing:antialiased;word-break:keep-all;overflow-x:hidden}
+a{color:inherit}
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
+
+/* ── 히어로 ── */
+.hero{position:relative;min-height:100svh;display:grid;place-items:center;padding:72px var(--gut) 56px;overflow:hidden;isolation:isolate;text-align:center}
+.hero::before{content:"";position:absolute;inset:0;z-index:-2;background:url(assets/final/stadium.webp) center 40%/cover;opacity:.28;filter:saturate(1.2)}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:
+  radial-gradient(60% 50% at 50% 38%,rgba(169,112,255,.35),transparent 70%),
+  radial-gradient(40% 35% at 15% 80%,rgba(92,207,255,.22),transparent 70%),
+  radial-gradient(40% 35% at 85% 78%,rgba(255,111,181,.22),transparent 70%),
+  linear-gradient(180deg,rgba(11,8,32,.35),var(--bg) 96%)}
+.rays{position:absolute;left:50%;top:40%;width:170vmax;height:170vmax;translate:-50% -50%;z-index:-1;opacity:.13;
+  background:repeating-conic-gradient(from 0deg,#fff 0 6deg,transparent 6deg 18deg);
+  -webkit-mask:radial-gradient(closest-side,#000,transparent 75%);mask:radial-gradient(closest-side,#000,transparent 75%);animation:spin 80s linear infinite}
+@keyframes spin{to{rotate:360deg}}
+.wrap{max-width:980px;width:100%}
+.chip{display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border:1px solid rgba(255,203,5,.45);border-radius:999px;background:rgba(255,203,5,.1);
+  color:var(--gold);font:700 13px/1 var(--latin);letter-spacing:.14em}
+.chip i{width:7px;height:7px;border-radius:50%;background:var(--gold);box-shadow:0 0 10px var(--gold);animation:blink 1.4s ease-in-out infinite}
+@keyframes blink{50%{opacity:.25}}
+.kicker{margin:22px 0 6px;font:800 clamp(14px,2.4vw,18px)/1 var(--latin);letter-spacing:.32em;color:var(--text-2)}
+h1{margin:8px 0 0;font-weight:900;line-height:1.08;letter-spacing:-.02em;font-size:clamp(40px,10vw,108px)}
+h1 .l1{display:block;font-size:.5em;letter-spacing:-.01em;color:var(--text)}
+h1 .l2{display:block;padding:.06em 0 .1em;background:linear-gradient(100deg,#ffe066,#ffb347 22%,#ff6fb5 45%,#a970ff 66%,#5ccfff 86%,#5fe0a8);background-size:200% 100%;
+  -webkit-background-clip:text;background-clip:text;color:transparent;animation:flow 6s linear infinite;filter:drop-shadow(0 6px 30px rgba(169,112,255,.45))}
+h1 .l3{display:block;font-size:.62em}
+@keyframes flow{to{background-position:200% 0}}
+h1 .bang{display:inline-block;color:var(--gold);-webkit-text-fill-color:var(--gold);animation:bounce 1.2s cubic-bezier(.3,1.6,.5,1) infinite}
+h1 .bang:nth-child(2){animation-delay:.12s}
+@keyframes bounce{0%,100%{transform:translateY(0)}40%{transform:translateY(-.12em) rotate(6deg)}}
+.lead{margin:22px auto 0;max-width:34em;color:var(--text-2);font-size:clamp(16px,2.3vw,19px)}
+.lead b{color:var(--text)}
+
+/* 트레이너 줄 */
+.crew{display:flex;justify-content:center;align-items:flex-end;gap:clamp(2px,1.2vw,14px);margin:34px auto 0;height:clamp(110px,18vw,170px)}
+.crew img{height:100%;width:auto;image-rendering:pixelated;filter:drop-shadow(0 10px 14px rgba(0,0,0,.5));animation:hop 2.4s ease-in-out infinite;transform-origin:bottom}
+.crew img:nth-child(odd){animation-delay:.3s}
+.crew img:nth-child(3n){animation-delay:.6s}
+@keyframes hop{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.crew .box{width:clamp(34px,5vw,54px);height:clamp(28px,4vw,44px);align-self:flex-end;border-radius:4px;background:linear-gradient(#c8925a,#a8743f);
+  box-shadow:inset 0 -4px 0 rgba(0,0,0,.18),0 8px 14px rgba(0,0,0,.4);position:relative;animation:hop 2.4s ease-in-out infinite .15s}
+.crew .box::after{content:"";position:absolute;left:0;right:0;top:40%;height:5px;background:#e9c58f}
+@media (max-width:560px){.crew img:nth-child(n+8){display:none}}
+
+/* 버튼 */
+.cta{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:34px}
+.dl{position:relative;overflow:hidden;isolation:isolate;display:inline-flex;align-items:center;gap:14px;padding:18px 30px;border-radius:18px;text-decoration:none;color:#fff;
+  border:2px solid rgba(255,255,255,.85);font-weight:800;font-size:clamp(18px,2.6vw,22px);
+  background:linear-gradient(90deg,#FF3B3B,#FF9F1C,#FFE14D,#3DDC84,#2EC4F1,#5B6CFF,#B44DFF,#FF3B3B) 0 50%/300% 100%;
+  box-shadow:0 0 0 4px rgba(255,255,255,.15),0 0 26px rgba(255,120,200,.55),inset 0 -5px 0 rgba(0,0,0,.2);text-shadow:0 1px 0 rgba(0,0,0,.45);
+  animation:rb 4s linear infinite,glow 2.4s ease-in-out infinite}
+.dl::after{content:"";position:absolute;z-index:-1;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-20deg);animation:shine 2.8s ease-in-out infinite}
+.dl:hover{filter:brightness(1.1) saturate(1.15);transform:translateY(-2px)}
+.dl svg{width:28px;height:28px;flex:none}
+.dl small{display:block;font-size:13px;font-weight:600;opacity:.95}
+@keyframes rb{to{background-position:300% 50%}}
+@keyframes glow{50%{box-shadow:0 0 0 4px rgba(255,255,255,.22),0 0 40px rgba(255,120,200,.8),inset 0 -5px 0 rgba(0,0,0,.2)}}
+@keyframes shine{0%{left:-60%}60%,100%{left:130%}}
+.ghost{display:inline-flex;align-items:center;gap:8px;padding:16px 24px;border-radius:16px;border:1px solid var(--line);background:var(--card);text-decoration:none;font-weight:700;color:var(--text-2)}
+.ghost:hover{color:var(--text);border-color:rgba(255,255,255,.3)}
+.scroll{margin-top:30px;color:var(--text-3);font-size:13px;letter-spacing:.1em}
+
+/* ── 본문 ── */
+section{padding:72px var(--gut);max-width:980px;margin:0 auto}
+.eyebrow{font:800 12px/1 var(--latin);letter-spacing:.28em;color:var(--violet)}
+h2{margin:10px 0 24px;font-size:clamp(26px,4.4vw,38px);font-weight:900;letter-spacing:-.01em}
+.steps{list-style:none;padding:0;margin:0;display:grid;gap:14px;counter-reset:s}
+.steps li{counter-increment:s;display:grid;grid-template-columns:48px 1fr;gap:16px;align-items:start;padding:20px;border:1px solid var(--line);border-radius:18px;background:var(--card)}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:48px;height:48px;border-radius:14px;background:linear-gradient(135deg,var(--violet),var(--pink));font:900 22px/1 var(--latin)}
+.steps b{color:#fff}
+.steps p{margin:2px 0 0;color:var(--text-2)}
+.steps .t{margin:0;font-weight:800;font-size:18px}
+code{font:600 .92em/1 ui-monospace,Consolas,monospace;padding:2px 6px;border-radius:6px;background:rgba(255,255,255,.1);color:#fff}
+.addr{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:10px}
+.addr code{font-size:18px;padding:10px 14px}
+.copy{cursor:pointer;padding:10px 14px;border-radius:10px;border:1px solid var(--line);background:rgba(255,255,255,.08);color:var(--text);font:700 14px var(--font)}
+.copy:hover{background:rgba(255,255,255,.16)}
+.news{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.news div{padding:22px;border:1px solid var(--line);border-radius:18px;background:var(--card)}
+.news .e{font-size:30px}
+.news h3{margin:8px 0 4px;font-size:18px}
+.news p{margin:0;color:var(--text-2);font-size:15px}
+.note{margin-top:18px;padding:16px 18px;border-radius:14px;border:1px solid rgba(255,203,5,.35);background:rgba(255,203,5,.07);color:var(--text-2);font-size:15px}
+.note b{color:var(--gold)}
+.mac{margin-top:14px;color:var(--text-3);font-size:14px}
+.mac a{color:var(--sky)}
+.end{text-align:center;padding-bottom:90px}
+.end p{color:var(--text-2)}
+footer{padding:24px var(--gut) 40px;text-align:center;color:var(--text-3);font-size:13px}
+.newaddr{margin:28px auto 0;max-width:620px;padding:20px 22px 18px;border-radius:22px;border:2px solid rgba(92,207,255,.55);
+  background:linear-gradient(135deg,rgba(92,207,255,.16),rgba(169,112,255,.14));box-shadow:0 0 0 6px rgba(92,207,255,.07),0 18px 50px rgba(0,0,0,.35)}
+.na-k{margin:0 0 10px;font:800 12px/1 var(--latin);letter-spacing:.26em;color:var(--sky)}
+.na-row{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:12px}
+.na-v{font:800 clamp(26px,6vw,46px)/1.1 var(--latin);letter-spacing:.02em;padding:0;background:none;color:#fff;text-shadow:0 0 24px rgba(92,207,255,.6)}
+.na-c{padding:12px 18px;font-size:15px}
+.na-s{margin:10px 0 0;color:var(--text-3);font-size:13px}
+.toast{position:fixed;left:50%;bottom:28px;translate:-50% 20px;opacity:0;padding:12px 18px;border-radius:12px;background:#fff;color:#111;font-weight:700;transition:.25s;z-index:20}
+.toast.on{opacity:1;translate:-50% 0}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}#fx{display:none}}
+</style>
+</head>
+<body>
+<canvas id="fx" aria-hidden="true"></canvas>
+
+<header class="hero">
+  <div class="rays" aria-hidden="true"></div>
+  <div class="wrap">
+    <span class="chip"><i></i>BIG NEWS · 11.30</span>
+    <p class="kicker">NOCHEN × COBBLEVERSE</p>
+    <h1><span class="l1">우린</span><span class="l2">코블버스로</span><span class="l3">이사했습니다<span class="bang">!</span><span class="bang">!</span></span></h1>
+    <p class="lead">서버도 <b>삐끼의 24시간 컴퓨터</b>로 옮기고, 메모리도 <b>10GB → 14GB</b>로 늘렸어요.<br>새 집, 새 포켓몬, 새 모험. <b>접속하려면 모드를 새로 받아야 해요.</b></p>
+    <div class="newaddr">
+      <p class="na-k">NEW ADDRESS · 새 서버 주소</p>
+      <div class="na-row"><code class="na-v">121.161.127.112</code><button class="copy na-c" type="button" data-copy="121.161.127.112">주소 복사</button></div>
+      <p class="na-s">예전 주소(nochencine.my.pebble.host)로는 이제 못 들어와요</p>
+    </div>
+    <div class="crew" id="crew" aria-hidden="true"></div>
+    <div class="cta">
+      <a class="dl" href="nochen-setup.zip" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m6 11 6 6 6-6"/><path d="M4 21h16"/></svg><span>모드 새로 다운받기<small>코블버스판 · Windows 설치 프로그램</small></span></a>
+      <a class="ghost" href="#how">설치 방법 보기 ↓</a>
+    </div>
+  </div>
+</header>
+
+<section id="how">
+  <p class="eyebrow">HOW TO</p>
+  <h2>3단계면 새 집 입주 완료</h2>
+  <ol class="steps">
+    <li><div><p class="t">버튼 눌러 받기</p><p>위의 <b>모드 새로 다운받기</b>를 눌러 <code>nochen-setup.zip</code>을 받아요.</p></div></li>
+    <li><div><p class="t">런처 닫고 설치 프로그램 실행</p><p>마인크래프트 런처를 닫고, 압축을 푼 <code>NOCHEN-SETUP</code>을 두 번 눌러요. 파란 경고 창이 뜨면 <b>추가 정보 → 실행</b>. 모드가 많아서 <b>몇 분 걸려요</b>. 창을 닫지 말고 기다려 주세요.</p></div></li>
+    <li><div><p class="t">런처에서 노천극장 골라 접속</p><p>런처의 <b>플레이</b> 왼쪽 목록에서 <b>노천극장</b>을 고르고, 멀티플레이에 들어가면 서버가 이미 등록돼 있어요.</p>
+      <div class="addr"><code id="addr">121.161.127.112</code><button class="copy" type="button" data-copy="121.161.127.112">주소 복사</button></div></div></li>
+  </ol>
+  <p class="note"><b>예전 모드 그대로는 못 들어가요.</b> 업데이트 팩만 실행하면 안 되고, 꼭 위 버튼으로 새로 설치해 주세요. 예전 노천극장 폴더는 그대로 남아 있어요.</p>
+  <p class="mac">맥이나 직접 설치하는 분은 <a href="https://github.com/yyavec/mod-site/releases/download/cv/cv-mods.zip">모드 묶음</a>과 <a href="https://github.com/yyavec/mod-site/releases/download/cv/cv-config.zip">설정·리소스팩 묶음</a>을 받아 Fabric 0.20.1(마인크래프트 1.21.1) 프로필에 넣어 주세요.</p>
+</section>
+
+<section>
+  <p class="eyebrow">WHAT'S NEW</p>
+  <h2>새 집에서 달라지는 것</h2>
+  <div class="news">
+    <div><span class="e">🖥️</span><h3>삐끼의 24시간 컴퓨터</h3><p>서버가 빌린 컴퓨터를 떠나 삐끼의 24시간 컴퓨터로 이사했어요. 언제 와도 열려 있어요.</p></div>
+    <div><span class="e">🧠</span><h3>메모리 10GB → 14GB</h3><p>서버 메모리가 크게 늘어서 사람이 많아도 더 여유 있어요.</p></div>
+    <div><span class="e">📍</span><h3>새 주소</h3><p><code>121.161.127.112</code> 설치 프로그램이 서버 목록에 자동으로 넣어 줘요.</p></div>
+    <div><span class="e">🗺️</span><h3>더 넓은 세상</h3><p>새 바이옴과 구조물, 더 많은 포켓몬이 사는 세상이에요.</p></div>
+    <div><span class="e">🏅</span><h3>체육관과 배지</h3><p>트레이너와 배틀하며 배지를 모으는 진짜 포켓몬 모험.</p></div>
+    <div><span class="e">🎵</span><h3>배틀 음악과 연출</h3><p>포켓몬 배틀 음악, 새 애니메이션, 셰이더까지 기본으로 들어 있어요.</p></div>
+    <div><span class="e">🏠</span><h3>우리 것은 그대로</h3><p>전설 제단, 기술머신, 그림 그리기, 무대 조명, DAP까지 함께 이사했어요.</p></div>
+  </div>
+</section>
+
+<section class="end">
+  <h2>새 집에서 만나요 🎉</h2>
+  <p>설치가 끝났다면, 노천극장으로 들어가요.</p>
+  <div class="cta"><a class="ghost" href="./">🏠 노천극장 들어가기 →</a></div>
+</section>
+<footer>노천극장 놀이터 · COBBLEVERSE 모드팩은 코블버스 팀의 허락을 받아 배포해요.</footer>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(function(){
+  // 트레이너들이 이삿짐을 들고 줄 서기
+  var P=["JOOKKIBBIKKI","EnderDimaa","ddalbok","handal_","JahyeonBaLaGi","NAMEISRUSH","DaeJang09","h_uun","mingchoo","SexyUno"];
+  var c=document.getElementById("crew");
+  P.forEach(function(n,i){
+    if(i===3||i===7){var b=document.createElement("span");b.className="box";c.appendChild(b);}
+    var im=new Image();im.src="assets/players/"+n+".png";im.alt="";im.loading="eager";im.onerror=function(){im.remove();};c.appendChild(im);
+  });
+  // 주소 복사
+  var t=document.getElementById("toast"),tm;
+  document.querySelectorAll("[data-copy]").forEach(function(b){b.addEventListener("click",function(){
+    var v=b.getAttribute("data-copy");(navigator.clipboard?navigator.clipboard.writeText(v):Promise.reject()).catch(function(){});
+    t.textContent="서버 주소를 복사했어요";t.classList.add("on");clearTimeout(tm);tm=setTimeout(function(){t.classList.remove("on");},1600);
+  });});
+  // 꽃가루
+  if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+  var cv=document.getElementById("fx"),x=cv.getContext("2d"),W,H,dpr=Math.min(2,devicePixelRatio||1),ps=[];
+  var C=["#ffcb05","#ff6fb5","#5ccfff","#5fe0a8","#a970ff","#ffffff","#ff9f1c"];
+  function rs(){W=cv.width=innerWidth*dpr;H=cv.height=innerHeight*dpr;}
+  rs();addEventListener("resize",rs);
+  function add(burst){var n=burst?(innerWidth<600?70:140):1;for(var i=0;i<n;i++)ps.push({
+    x:burst?W/2+(Math.random()-.5)*W*.3:Math.random()*W, y:burst?H*.42:-20*dpr,
+    vx:burst?(Math.random()-.5)*14*dpr:(Math.random()-.5)*.6*dpr, vy:burst?(-Math.random()*14-4)*dpr:(Math.random()*1+.8)*dpr,
+    w:(6+Math.random()*7)*dpr,h:(3+Math.random()*4)*dpr,r:Math.random()*6,vr:(Math.random()-.5)*.25,c:C[Math.random()*C.length|0],life:0});}
+  add(true);setTimeout(function(){add(true);},700);
+  var last=0,run=true;
+  document.addEventListener("visibilitychange",function(){run=!document.hidden;if(run)requestAnimationFrame(f);});
+  function f(ts){if(!run)return;
+    if(ts-last>140&&ps.length<(innerWidth<600?60:120)){add(false);last=ts;}
+    x.clearRect(0,0,W,H);
+    for(var i=ps.length-1;i>=0;i--){var p=ps[i];p.vy+=.12*dpr;p.vy=Math.min(p.vy,2.6*dpr);p.vx*=.985;p.x+=p.vx+Math.sin((p.life+i)*.05)*.4*dpr;p.y+=p.vy;p.r+=p.vr;p.life++;
+      if(p.y>H+30*dpr){ps.splice(i,1);continue;}
+      x.save();x.translate(p.x,p.y);x.rotate(p.r);x.scale(1,Math.cos(p.life*.1));x.fillStyle=p.c;x.globalAlpha=.9;x.fillRect(-p.w/2,-p.h/2,p.w,p.h);x.restore();}
+    requestAnimationFrame(f);}
+  requestAnimationFrame(f);
+})();
+</script>
+</body>
+</html>

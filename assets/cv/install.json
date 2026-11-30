@@ -1,0 +1,13 @@
+{
+  "loader": "Fabric",
+  "mc": "1.21.1",
+  "mods": "https://github.com/yyavec/mod-site/releases/download/cv/cv-mods.zip",
+  "config": "https://github.com/yyavec/mod-site/releases/download/cv/cv-config.zip",
+  "server": {
+    "name": "노천극장 놀이터",
+    "address": "121.161.127.112"
+  },
+  "profileName": "🐸 노천극장 놀이터",
+  "folder": "nochen-cv",
+  "fabricLoader": "0.20.1"
+}
