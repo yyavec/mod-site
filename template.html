@@ -395,17 +395,27 @@ details[open] > summary .chev{transform:rotate(225deg) translate(-2px,-2px)}
 .jht-mons .cb{position:absolute; --sw:1536px; width:128px; height:128px}
 .jht-mons .j1{right:110px; top:6px; filter:drop-shadow(0 0 14px rgba(120,180,255,.6)); animation-duration:2.6s}
 .jht-mons .j2{right:0; top:0; filter:drop-shadow(0 0 14px rgba(255,150,60,.6)); animation-duration:2.2s}
+.jht-mons .j3{right:55px; top:70px; filter:drop-shadow(0 0 14px rgba(160,140,255,.6)); animation-duration:2.8s}
+.jht-route{display:flex; flex-wrap:wrap; align-items:center; gap:6px; margin:0 0 12px; padding:0; list-style:none}
+.jht-route li{padding:6px 12px; border-radius:10px; font-weight:900; font-size:15px; border:1px solid rgba(255,255,255,.25); background:rgba(255,255,255,.08)}
+.jht-route li.done{opacity:.6; font-weight:700}
+.jht-route li.r1{background:linear-gradient(135deg,#C9A23A,#8E6E1E); border-color:#F3D98A}
+.jht-route li.r2{background:linear-gradient(135deg,#2E8B57,#1B5E8F); border-color:#8FE0B5}
+.jht-route li.r3{background:linear-gradient(135deg,#5A5FCF,#33367F); border-color:#B9BCFF}
+.jht-route li.arw{border:0; background:none; padding:0 2px; color:#F3D98A}
+.jht-route li small{display:block; font-size:10.5px; font-weight:700; opacity:.85; letter-spacing:.04em}
 .jht-in{max-width:62%}
 .jht-tag{margin:0 0 6px; display:flex; align-items:center; gap:8px; font:700 12px/1 var(--font); letter-spacing:.06em; color:#F3D98A}
 .jht-tag span{padding:2px 8px; border-radius:999px; background:#E3403A; color:#fff; font-size:11px; animation:gnewBlink 1.6s ease-in-out infinite}
-.jht-h{margin:0 0 6px; font:900 26px/1.15 var(--font); letter-spacing:-.01em}
-.jht-h em{font-style:normal; background:linear-gradient(90deg,#9CC8FF,#F3D98A,#FF9A55); -webkit-background-clip:text; background-clip:text; color:transparent}
+.jht-h{display:block; margin:0 0 6px; font:900 26px/1.15 var(--font); letter-spacing:-.01em}
+.jht-h em{display:block; white-space:nowrap; font-size:1.25em; font-weight:900; line-height:1.15; font-style:normal; background:linear-gradient(90deg,#9CC8FF,#F3D98A,#FF9A55); -webkit-background-clip:text; background-clip:text; color:transparent}
 .jht-sub{margin:0 0 12px; font-size:14px; color:#E2D9C6}
 .jht-list{display:flex; flex-wrap:wrap; gap:8px; margin:0 0 12px; padding:0; list-style:none}
 .jht-list li{padding:7px 12px; border-radius:999px; background:rgba(255,255,255,.1); border:1px solid rgba(255,255,255,.22); font-size:14px; font-weight:700}
 .jht-how{margin:0; padding:12px 14px; border-radius:14px; background:rgba(0,0,0,.25); border:1px solid rgba(255,255,255,.14); font-size:14px; line-height:1.6; color:#EDE6D6}
 .jht-how b{color:#F3D98A}
-@media (max-width:640px){.jht{padding:18px 16px} .jht-in{max-width:none} .jht-mons{width:170px; height:100px; right:-18px; top:-4px; opacity:.45} .jht-mons .cb{width:84px; height:84px; --sw:1008px} .jht-mons .j1{right:76px} .jht-h{font-size:22px}}
+@media (max-width:640px){.jht-mons .j3{right:38px; top:40px} .jht-route li{font-size:14px; padding:5px 9px}
+.jht{padding:18px 16px} .jht-in{max-width:none} .jht-mons{width:170px; height:100px; right:-18px; top:-4px; opacity:.45} .jht-mons .cb{width:84px; height:84px; --sw:1008px} .jht-mons .j1{right:76px} .jht-h{font-size:22px}}
 @media (prefers-reduced-motion:reduce){.jht-tag span, .jht-mons .cb{animation:none}}
 .lgd{position:relative; overflow:hidden; isolation:isolate; margin:0 0 var(--s4, 16px); padding:22px 22px 20px; border-radius:20px; color:#fff; border:2px solid #FFCB05; background:radial-gradient(110% 90% at 92% 0%, #5B2FA8 0%, rgba(91,47,168,0) 58%), radial-gradient(90% 80% at 0% 100%, #0B5C8C 0%, rgba(11,92,140,0) 62%), linear-gradient(160deg, #141A3C, #070A1C); box-shadow:0 0 0 5px rgba(255,203,5,.14), 0 16px 34px rgba(8,10,36,.35)}
 .wrap:not([data-page="home"]) > .lgd{display:none}
@@ -2374,13 +2384,14 @@ html .fork .fork-n{font:800 clamp(22px, 2.6vw, 30px)/1.15 var(--font); text-alig
     <a class="pt-mem" href="memories.html"><span class="pt-ico">📸 </span><span class="pt-long">추억 </span>저장소</a>
   </nav>
   <section class="jht" aria-labelledby="jhtH">
-    <div class="jht-mons" aria-hidden="true"><span class="cb j1" style="background-image:url(assets/cobble/249.webp)"></span><span class="cb j2" style="background-image:url(assets/cobble/250.webp)"></span></div>
+    <div class="jht-mons" aria-hidden="true"><span class="cb j1" style="background-image:url(assets/cobble/249.webp)"></span><span class="cb j2" style="background-image:url(assets/cobble/383.webp)"></span><span class="cb j3" style="background-image:url(assets/cobble/483.webp)"></span></div>
     <div class="jht-in">
-      <p class="jht-tag"><span>NEW</span>12.11 업데이트</p>
-      <h2 class="jht-h" id="jhtH"><em>성도 지방</em>이 열렸어요!</h2>
-      <p class="jht-sub">관동 다음 이야기, 성도(Johto) 시리즈가 서버에 들어왔어요</p>
-      <ul class="jht-list"><li>🏅 성도 체육관 8곳</li><li>🗼 성도 리그 타워 · 사천왕 · 챔피언 목호</li><li>🌊 루기아 레이더 등 성도 아이템 제작법</li><li>🗺️ 성도 지도 상인</li></ul>
-      <p class="jht-how"><b>여는 법</b> — 관동 챔피언 <b>그린</b>을 이기면 성도로 넘어갈 수 있어요. 넘어가면 레벨 제한이 <b>25부터 다시</b> 시작해요.<br>새 건물은 <b>아직 안 가 본 새 땅</b>에만 생겨요. 지금까지 만든 건물·포켓몬·데이터는 <b>그대로</b>예요.<br>모드는 <b>새로 받을 필요 없어요</b> — 그냥 접속하면 돼요!</p>
+      <p class="jht-tag"><span>NEW</span>12.11 대형 업데이트</p>
+      <h2 class="jht-h" id="jhtH"><em>성도 · 호연 · 신오</em><br>세 지방이 한꺼번에 열렸어요!</h2>
+      <p class="jht-sub">관동 다음 모험이 서버에 들어왔어요. 챔피언을 이기면 다음 지방으로!</p>
+      <ol class="jht-route" aria-label="지방 순서"><li class="done"><small>시작</small>관동</li><li class="arw" aria-hidden="true">→</li><li class="r1"><small>NEW</small>성도</li><li class="arw" aria-hidden="true">→</li><li class="r2"><small>NEW</small>호연</li><li class="arw" aria-hidden="true">→</li><li class="r3"><small>NEW</small>신오</li></ol>
+      <ul class="jht-list"><li>🏅 지방마다 체육관 · 리그 · 트레이너</li><li>🌊 루기아 레이더 등 전용 아이템 제작법</li><li>⛰️ 새 지형 테라리스</li></ul>
+      <p class="jht-how"><b>여는 법</b> — 앞 지방의 <b>챔피언</b>을 이기면 다음 지방 시리즈가 열려요. (관동 챔피언 그린 → 성도 챔피언 목호 → …)<br>시리즈를 바꾸면 레벨 제한이 <b>다시 시작</b>해요. 성도는 <b>25부터</b>!<br>새 체육관과 새 지형은 <b>아직 안 가 본 새 땅</b>에서만 나와요. 지금까지의 마을·건물·포켓몬·데이터는 <b>그대로</b>예요.<br>✅ 모드는 <b>새로 받을 필요 없어요</b> — 그냥 접속하면 돼요!</p>
     </div>
   </section>
   <section class="lgd" aria-labelledby="lgdH">
