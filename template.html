@@ -388,6 +388,25 @@ details[open] > summary .chev{transform:rotate(225deg) translate(-2px,-2px)}
 .gnew-keys kbd{display:inline-block; min-width:22px; padding:1px 6px; margin:0 2px; border-radius:5px; border:1px solid currentColor; border-bottom-width:3px; font:700 13px var(--font, sans-serif); text-align:center}
 .gnew-keys small{opacity:.7}
 .gnew-home{margin:0 0 var(--s4, 16px); background:var(--bg-raised, #fff)}
+/* 성도 지방 소식 (12-11) */
+.jht{position:relative; overflow:hidden; isolation:isolate; margin:0 0 var(--s4, 16px); padding:20px 22px; border-radius:20px; color:#fff; border:2px solid #E8C25A; background:radial-gradient(70% 120% at 100% 10%, rgba(232,120,40,.45), transparent 65%), radial-gradient(70% 120% at 0% 100%, rgba(70,140,230,.40), transparent 65%), linear-gradient(140deg, #1B1430, #2B1A1A 55%, #142238); box-shadow:0 0 0 5px rgba(232,194,90,.14), 0 14px 30px rgba(10,8,30,.3)}
+.wrap:not([data-page="home"]) > .jht{display:none}
+.jht-mons{position:absolute; right:-6px; top:4px; z-index:-1; width:250px; height:150px; pointer-events:none}
+.jht-mons .cb{position:absolute; --sw:1536px; width:128px; height:128px}
+.jht-mons .j1{right:110px; top:6px; filter:drop-shadow(0 0 14px rgba(120,180,255,.6)); animation-duration:2.6s}
+.jht-mons .j2{right:0; top:0; filter:drop-shadow(0 0 14px rgba(255,150,60,.6)); animation-duration:2.2s}
+.jht-in{max-width:62%}
+.jht-tag{margin:0 0 6px; display:flex; align-items:center; gap:8px; font:700 12px/1 var(--font); letter-spacing:.06em; color:#F3D98A}
+.jht-tag span{padding:2px 8px; border-radius:999px; background:#E3403A; color:#fff; font-size:11px; animation:gnewBlink 1.6s ease-in-out infinite}
+.jht-h{margin:0 0 6px; font:900 26px/1.15 var(--font); letter-spacing:-.01em}
+.jht-h em{font-style:normal; background:linear-gradient(90deg,#9CC8FF,#F3D98A,#FF9A55); -webkit-background-clip:text; background-clip:text; color:transparent}
+.jht-sub{margin:0 0 12px; font-size:14px; color:#E2D9C6}
+.jht-list{display:flex; flex-wrap:wrap; gap:8px; margin:0 0 12px; padding:0; list-style:none}
+.jht-list li{padding:7px 12px; border-radius:999px; background:rgba(255,255,255,.1); border:1px solid rgba(255,255,255,.22); font-size:14px; font-weight:700}
+.jht-how{margin:0; padding:12px 14px; border-radius:14px; background:rgba(0,0,0,.25); border:1px solid rgba(255,255,255,.14); font-size:14px; line-height:1.6; color:#EDE6D6}
+.jht-how b{color:#F3D98A}
+@media (max-width:640px){.jht{padding:18px 16px} .jht-in{max-width:none} .jht-mons{width:170px; height:100px; right:-18px; top:-4px; opacity:.45} .jht-mons .cb{width:84px; height:84px; --sw:1008px} .jht-mons .j1{right:76px} .jht-h{font-size:22px}}
+@media (prefers-reduced-motion:reduce){.jht-tag span, .jht-mons .cb{animation:none}}
 .lgd{position:relative; overflow:hidden; isolation:isolate; margin:0 0 var(--s4, 16px); padding:22px 22px 20px; border-radius:20px; color:#fff; border:2px solid #FFCB05; background:radial-gradient(110% 90% at 92% 0%, #5B2FA8 0%, rgba(91,47,168,0) 58%), radial-gradient(90% 80% at 0% 100%, #0B5C8C 0%, rgba(11,92,140,0) 62%), linear-gradient(160deg, #141A3C, #070A1C); box-shadow:0 0 0 5px rgba(255,203,5,.14), 0 16px 34px rgba(8,10,36,.35)}
 .wrap:not([data-page="home"]) > .lgd{display:none}
 /* 1차 트레이너 배틀 배너 (10-21) — 누르면 ?battle 로 전체화면 */
@@ -2354,6 +2373,16 @@ html .fork .fork-n{font:800 clamp(22px, 2.6vw, 30px)/1.15 var(--font); text-alig
     <a class="pt-mem pt-team" href="team.html"><span class="pt-ico">⚔️ </span>팀전</a>
     <a class="pt-mem" href="memories.html"><span class="pt-ico">📸 </span><span class="pt-long">추억 </span>저장소</a>
   </nav>
+  <section class="jht" aria-labelledby="jhtH">
+    <div class="jht-mons" aria-hidden="true"><span class="cb j1" style="background-image:url(assets/cobble/249.webp)"></span><span class="cb j2" style="background-image:url(assets/cobble/250.webp)"></span></div>
+    <div class="jht-in">
+      <p class="jht-tag"><span>NEW</span>12.11 업데이트</p>
+      <h2 class="jht-h" id="jhtH"><em>성도 지방</em>이 열렸어요!</h2>
+      <p class="jht-sub">관동 다음 이야기, 성도(Johto) 시리즈가 서버에 들어왔어요</p>
+      <ul class="jht-list"><li>🏅 성도 체육관 8곳</li><li>🗼 성도 리그 타워 · 사천왕 · 챔피언 목호</li><li>🌊 루기아 레이더 등 성도 아이템 제작법</li><li>🗺️ 성도 지도 상인</li></ul>
+      <p class="jht-how"><b>여는 법</b> — 관동 챔피언 <b>그린</b>을 이기면 성도로 넘어갈 수 있어요. 넘어가면 레벨 제한이 <b>25부터 다시</b> 시작해요.<br>새 건물은 <b>아직 안 가 본 새 땅</b>에만 생겨요. 지금까지 만든 건물·포켓몬·데이터는 <b>그대로</b>예요.<br>모드는 <b>새로 받을 필요 없어요</b> — 그냥 접속하면 돼요!</p>
+    </div>
+  </section>
   <section class="lgd" aria-labelledby="lgdH">
     <div class="lgd-sky" aria-hidden="true"></div>
     <div class="lgd-mons" aria-hidden="true"><span class="cb m1" style="background-image:url(assets/cobble/384.webp)"></span><span class="cb m2" style="background-image:url(assets/cobble/493.webp)"></span><span class="cb m3" style="background-image:url(assets/cobble/249.webp)"></span></div>
