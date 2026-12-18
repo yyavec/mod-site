@@ -44,6 +44,11 @@ body{margin:0; background:var(--bg); color:var(--text); font-family:var(--font);
 .f input, .f textarea{width:100%; padding:11px 12px; border-radius:12px; border:1px solid var(--line); background:var(--bg); color:var(--text); font:500 15px/1.5 var(--font); outline:none}
 .f textarea{min-height:110px; resize:vertical}
 .f input:focus, .f textarea:focus{border-color:var(--idea)}
+.who{display:flex; flex-wrap:wrap; gap:6px; margin:2px 0 12px}
+.who button{display:inline-flex; align-items:center; gap:6px; padding:6px 12px; border-radius:999px; border:1px solid var(--line); background:var(--bg); color:var(--text); font:700 13px var(--font); cursor:pointer}
+.who button img{width:22px; height:22px; border-radius:6px; image-rendering:pixelated; background:var(--line)}
+.who button.on{border-color:var(--idea); background:var(--idea-soft); color:var(--idea)}
+.who-k{font-size:12.5px; color:var(--dim); font-weight:700; margin:-4px 0 6px}
 .row2{display:grid; grid-template-columns:1fr 1fr; gap:10px}
 .send{display:flex; align-items:center; gap:12px; flex-wrap:wrap}
 .send button{padding:12px 22px; border:0; border-radius:12px; background:var(--text); color:var(--bg); font:800 15px var(--font); cursor:pointer}
@@ -85,10 +90,10 @@ body{margin:0; background:var(--bg); color:var(--text); font-family:var(--font);
         <label class="k-bug"><input type="radio" name="kind" value="bug" checked><span class="ic">🐞</span><span>버그·안 돼요<small>튕김, 오류, 안 되는 기능</small></span></label>
         <label class="k-idea"><input type="radio" name="kind" value="idea"><span class="ic">💡</span><span>개선·바라는 점<small>이렇게 바뀌면 좋겠어요</small></span></label>
       </div>
-      <div class="row2">
-        <label class="f"><span>닉네임 <em>(마크 아이디)</em></span><input name="nick" maxlength="16" required placeholder="예: JOOKKIBBIKKI" autocomplete="nickname"></label>
-        <label class="f"><span>위치·시간 <em>(선택)</em></span><input name="where" maxlength="80" placeholder="예: X 120 Z -340, 오후 9시쯤"></label>
-      </div>
+      <label class="f"><span>닉네임 <em>(마크 아이디)</em></span><input name="nick" maxlength="16" required placeholder="직접 적거나 아래에서 골라요" autocomplete="nickname" list="nickList"><datalist id="nickList"></datalist></label>
+      <p class="who-k" id="whoK" hidden>👇 눌러서 고르기</p>
+      <div class="who" id="who"></div>
+      <label class="f"><span>위치·시간 <em>(선택)</em></span><input name="where" maxlength="80" placeholder="예: X 120 Z -340, 오후 9시쯤"></label>
       <label class="f"><span>내용</span><textarea name="text" maxlength="1000" required placeholder="무엇을 하다가 어떻게 됐는지 적어 주세요. 오류 문구가 있으면 그대로 적으면 더 빨리 고쳐요."></textarea></label>
       <div class="send"><button type="submit" id="go">올리기</button><span id="msg" role="status"></span></div>
     </form>
@@ -106,6 +111,24 @@ body{margin:0; background:var(--bg); color:var(--text); font-family:var(--font);
   var F = document.getElementById('F'), list = document.getElementById('list'), msg = document.getElementById('msg'), go = document.getElementById('go');
   var items = null, filt = 'all';
   try { F.nick.value = localStorage.getItem('bug_nick') || ''; } catch (e) {}
+  // 닉네임 고르기: 플레이타임 순위에 있는 사람들 (직접 적어도 돼요)
+  var KO = {ddalbok:'혜련', h_uun:'면진', daejang09:'연규', handal_:'기철', zizonkookie:'건년', mingchoo:'민초', jahyeonbalagi:'준현', enderdimaa:'범철', nameisrush:'러시', jookkibbikki:'삐끼', sexyuno:'우노', hankug_salam:'한민'};
+  var who = document.getElementById('who');
+  function mark(){ var v = F.nick.value.trim().toLowerCase(); [].forEach.call(who.children, function(b){ b.classList.toggle('on', b.dataset.n.toLowerCase() === v); }); }
+  F.nick.addEventListener('input', mark);
+  fetch('assets/playtime.json?t=' + Date.now()).then(function(r){ return r.json(); }).then(function(d){
+    var dl = document.getElementById('nickList');
+    (d.players || []).forEach(function(p){
+      var n = p.name, ko = KO[n.toLowerCase()];
+      var o = document.createElement('option'); o.value = n; if (ko) o.label = ko; dl.appendChild(o);
+      var b = document.createElement('button'); b.type = 'button'; b.dataset.n = n; b.title = n;
+      b.appendChild(document.createTextNode(ko ? ko + ' · ' + n : n));
+      b.onclick = function(){ F.nick.value = n; mark(); F.text.focus(); };
+      who.appendChild(b);
+    });
+    if (who.children.length) document.getElementById('whoK').hidden = false;
+    mark();
+  }).catch(function(){});
   function el(t, c, x){ var e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; }
   function when(s){ var d = new Date(s); if (isNaN(d)) return ''; return (d.getMonth()+1) + '.' + d.getDate() + ' ' + String(d.getHours()).padStart(2,'0') + ':' + String(d.getMinutes()).padStart(2,'0'); }
   function render(){
