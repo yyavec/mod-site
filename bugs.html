@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>버그·개선 게시판 · 노천극장 놀이터</title>
+<meta name="description" content="서버에서 안 되는 것, 버그, 바라는 점을 적어 주세요. 건담이 10분마다 읽고 고쳐요.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{
+  --bg:#F3F1EC; --panel:#FFFFFF; --line:#E4DFD4; --text:#1E2230; --dim:#6B7080;
+  --bug:#E3403A; --bug-soft:#FDECEB; --idea:#2F7FE0; --idea-soft:#E7F0FC;
+  --ok:#2E9B57; --ok-soft:#E5F5EB; --wip:#D98A0B; --wip-soft:#FDF2DD; --hold:#7A7F8C; --hold-soft:#EEEFF2;
+  --font:"Pretendard Variable", Pretendard, -apple-system, "Apple SD Gothic Neo", "Segoe UI", "Malgun Gothic", sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#12141B; --panel:#1B1E28; --line:#2C3040; --text:#ECEEF4; --dim:#9AA0B2;
+  --bug-soft:rgba(227,64,58,.16); --idea-soft:rgba(47,127,224,.18); --ok-soft:rgba(46,155,87,.18); --wip-soft:rgba(217,138,11,.18); --hold-soft:rgba(255,255,255,.08);
+}}
+*{box-sizing:border-box}
+body{margin:0; background:var(--bg); color:var(--text); font-family:var(--font); line-height:1.55; -webkit-font-smoothing:antialiased}
+.wrap{max-width:760px; margin:0 auto; padding:20px 16px 60px}
+.top{display:flex; align-items:center; gap:10px; margin-bottom:14px}
+.top a{color:var(--dim); text-decoration:none; font-weight:700; font-size:14px}
+.top a:hover{color:var(--text)}
+.hero{position:relative; overflow:hidden; border-radius:20px; padding:22px 22px 20px; color:#fff; background:radial-gradient(70% 120% at 100% 0%, rgba(227,64,58,.55), transparent 65%), radial-gradient(70% 120% at 0% 100%, rgba(47,127,224,.5), transparent 65%), linear-gradient(140deg,#161A2C,#202642); box-shadow:0 12px 28px rgba(10,12,30,.18)}
+.hero h1{margin:0 0 6px; font-size:26px; font-weight:900; letter-spacing:-.01em}
+.hero p{margin:0; color:#D4D9EA; font-size:14.5px}
+.hero .bot{display:inline-flex; align-items:center; gap:6px; margin-top:12px; padding:6px 12px; border-radius:999px; background:rgba(255,255,255,.12); border:1px solid rgba(255,255,255,.22); font-size:13px; font-weight:700}
+.hero .bot i{width:8px; height:8px; border-radius:50%; background:#5BE38B; box-shadow:0 0 0 3px rgba(91,227,139,.25)}
+.card{margin-top:16px; background:var(--panel); border:1px solid var(--line); border-radius:18px; padding:18px}
+.card h2{margin:0 0 12px; font-size:17px; font-weight:900}
+.kinds{display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:12px}
+.kinds label{display:flex; align-items:center; gap:10px; padding:12px; border-radius:14px; border:2px solid var(--line); cursor:pointer; font-weight:800}
+.kinds label small{display:block; font-weight:500; font-size:12px; color:var(--dim)}
+.kinds input{position:absolute; opacity:0; pointer-events:none}
+.kinds .ic{font-size:22px}
+.kinds label:has(input:checked){border-color:var(--c); background:var(--cs)}
+.kinds label:has(input:focus-visible){outline:2px solid var(--c); outline-offset:2px}
+.k-bug{--c:var(--bug); --cs:var(--bug-soft)} .k-idea{--c:var(--idea); --cs:var(--idea-soft)}
+.f{display:block; margin-bottom:10px}
+.f span{display:block; font-size:13px; font-weight:800; margin-bottom:4px}
+.f span em{font-style:normal; font-weight:500; color:var(--dim)}
+.f input, .f textarea{width:100%; padding:11px 12px; border-radius:12px; border:1px solid var(--line); background:var(--bg); color:var(--text); font:500 15px/1.5 var(--font); outline:none}
+.f textarea{min-height:110px; resize:vertical}
+.f input:focus, .f textarea:focus{border-color:var(--idea)}
+.row2{display:grid; grid-template-columns:1fr 1fr; gap:10px}
+.send{display:flex; align-items:center; gap:12px; flex-wrap:wrap}
+.send button{padding:12px 22px; border:0; border-radius:12px; background:var(--text); color:var(--bg); font:800 15px var(--font); cursor:pointer}
+.send button:disabled{opacity:.5; cursor:default}
+#msg{font-size:13.5px; font-weight:700}
+#msg.err{color:var(--bug)} #msg.ok{color:var(--ok)}
+.tabs{display:flex; gap:6px; flex-wrap:wrap; margin-bottom:12px}
+.tabs button{padding:6px 12px; border-radius:999px; border:1px solid var(--line); background:transparent; color:var(--dim); font:700 13px var(--font); cursor:pointer}
+.tabs button.on{background:var(--text); color:var(--bg); border-color:transparent}
+#list{list-style:none; margin:0; padding:0; display:grid; gap:10px}
+.it{border:1px solid var(--line); border-radius:14px; padding:12px 14px; background:var(--panel)}
+.it-h{display:flex; align-items:center; gap:6px; flex-wrap:wrap; font-size:12.5px; color:var(--dim)}
+.it-h b{color:var(--text); font-size:14px}
+.tag{padding:2px 8px; border-radius:6px; font-weight:800; font-size:12px}
+.tag.bug{background:var(--bug-soft); color:var(--bug)} .tag.idea{background:var(--idea-soft); color:var(--idea)}
+.st{margin-left:auto; padding:2px 9px; border-radius:999px; font-weight:800; font-size:12px}
+.st-접수{background:var(--hold-soft); color:var(--dim)} .st-처리중{background:var(--wip-soft); color:var(--wip)} .st-해결{background:var(--ok-soft); color:var(--ok)} .st-보류{background:var(--hold-soft); color:var(--hold)}
+.it p{margin:6px 0 0; white-space:pre-wrap; word-break:break-word; font-size:14.5px}
+.it .wh{font-size:12.5px; color:var(--dim)}
+.rep{margin-top:8px; padding:8px 10px; border-radius:10px; background:var(--bg); font-size:13.5px}
+.rep b{font-size:12.5px}
+.empty{color:var(--dim); text-align:center; padding:18px 0; font-size:14px}
+@media (max-width:520px){.row2{grid-template-columns:1fr} .hero h1{font-size:22px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="top"><a href="./">← 홈으로</a></nav>
+  <header class="hero">
+    <h1>🐞 버그·개선 게시판</h1>
+    <p>서버에서 안 되는 것, 이상한 것, 이렇게 바뀌면 좋겠다 싶은 것을 적어 주세요. 가입 없이 바로 쓸 수 있어요.</p>
+    <span class="bot"><i></i>건담이 10분마다 읽고, 고칠 수 있는 건 바로 고쳐요</span>
+  </header>
+
+  <section class="card" aria-labelledby="wT">
+    <h2 id="wT">글 쓰기</h2>
+    <form id="F" autocomplete="off">
+      <div class="kinds" role="radiogroup" aria-label="종류">
+        <label class="k-bug"><input type="radio" name="kind" value="bug" checked><span class="ic">🐞</span><span>버그·안 돼요<small>튕김, 오류, 안 되는 기능</small></span></label>
+        <label class="k-idea"><input type="radio" name="kind" value="idea"><span class="ic">💡</span><span>개선·바라는 점<small>이렇게 바뀌면 좋겠어요</small></span></label>
+      </div>
+      <div class="row2">
+        <label class="f"><span>닉네임 <em>(마크 아이디)</em></span><input name="nick" maxlength="16" required placeholder="예: JOOKKIBBIKKI" autocomplete="nickname"></label>
+        <label class="f"><span>위치·시간 <em>(선택)</em></span><input name="where" maxlength="80" placeholder="예: X 120 Z -340, 오후 9시쯤"></label>
+      </div>
+      <label class="f"><span>내용</span><textarea name="text" maxlength="1000" required placeholder="무엇을 하다가 어떻게 됐는지 적어 주세요. 오류 문구가 있으면 그대로 적으면 더 빨리 고쳐요."></textarea></label>
+      <div class="send"><button type="submit" id="go">올리기</button><span id="msg" role="status"></span></div>
+    </form>
+  </section>
+
+  <section class="card" aria-labelledby="lT">
+    <h2 id="lT">올라온 글</h2>
+    <div class="tabs" id="tabs"><button data-f="all" class="on">전체</button><button data-f="bug">🐞 버그</button><button data-f="idea">💡 개선</button><button data-f="open">아직 안 끝난 것</button><button data-f="done">해결됨</button></div>
+    <ul id="list"><li class="empty">불러오는 중…</li></ul>
+  </section>
+</div>
+<script>
+(function(){
+  var API = 'https://script.google.com/macros/s/AKfycbwdpNGUS7CvDEm_zvMIFWFCI4etp1Ejxy0MhSPRAElFxsq--7mAVmBO-y0jNKgrW1uC/exec';
+  var F = document.getElementById('F'), list = document.getElementById('list'), msg = document.getElementById('msg'), go = document.getElementById('go');
+  var items = null, filt = 'all';
+  try { F.nick.value = localStorage.getItem('bug_nick') || ''; } catch (e) {}
+  function el(t, c, x){ var e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; }
+  function when(s){ var d = new Date(s); if (isNaN(d)) return ''; return (d.getMonth()+1) + '.' + d.getDate() + ' ' + String(d.getHours()).padStart(2,'0') + ':' + String(d.getMinutes()).padStart(2,'0'); }
+  function render(){
+    list.textContent = '';
+    if (!items) { list.appendChild(el('li', 'empty', '게시판을 불러오지 못했어요. 잠시 뒤 새로고침해 주세요')); return; }
+    var L = items.filter(function(x){
+      return filt === 'all' || x.kind === filt || (filt === 'open' && x.status !== '해결') || (filt === 'done' && x.status === '해결');
+    });
+    if (!L.length) { list.appendChild(el('li', 'empty', items.length ? '여기에 맞는 글이 없어요' : '아직 글이 없어요. 불편한 게 있으면 첫 글을 남겨 주세요!')); return; }
+    L.forEach(function(x){
+      var li = el('li', 'it'), h = el('div', 'it-h');
+      h.appendChild(el('span', 'tag ' + x.kind, x.kind === 'idea' ? '💡 개선' : '🐞 버그'));
+      h.appendChild(el('b', null, x.nick));
+      h.appendChild(el('span', null, '#' + x.id + ' · ' + when(x.t)));
+      h.appendChild(el('span', 'st st-' + x.status, x.status));
+      li.appendChild(h);
+      li.appendChild(el('p', null, x.text));
+      if (x.where) li.appendChild(el('p', 'wh', '📍 ' + x.where));
+      if (x.reply) { var r = el('div', 'rep'); r.appendChild(el('b', null, '🤖 건담 답변' + (x.rt ? ' · ' + when(x.rt) : '') + '  ')); r.appendChild(document.createTextNode(x.reply)); li.appendChild(r); }
+      list.appendChild(li);
+    });
+  }
+  function load(){
+    fetch(API + '?bugs=1&t=' + Date.now()).then(function(r){ return r.json(); }).then(function(j){ items = j.ok ? j.items : null; render(); }).catch(function(){ items = null; render(); });
+  }
+  document.getElementById('tabs').addEventListener('click', function(e){
+    var b = e.target.closest('button'); if (!b) return;
+    filt = b.dataset.f; [].forEach.call(this.children, function(x){ x.classList.toggle('on', x === b); }); render();
+  });
+  F.addEventListener('submit', function(e){
+    e.preventDefault();
+    var nick = F.nick.value.trim(), text = F.text.value.trim();
+    if (!nick) { msg.className = 'err'; msg.textContent = '닉네임(마크 아이디)을 적어 주세요'; F.nick.focus(); return; }
+    if (text.length < 2) { msg.className = 'err'; msg.textContent = '내용을 적어 주세요'; F.text.focus(); return; }
+    go.disabled = true; msg.className = ''; msg.textContent = '올리는 중…';
+    fetch(API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: 'bugadd', kind: F.kind.value, nick: nick, text: text, where: F.where.value.trim() }) })
+      .then(function(r){ return r.json(); }).then(function(j){
+        go.disabled = false;
+        if (!j.ok) { msg.className = 'err'; msg.textContent = j.error || '못 올렸어요'; return; }
+        try { localStorage.setItem('bug_nick', nick); } catch (x) {}
+        F.text.value = ''; F.where.value = '';
+        msg.className = 'ok'; msg.textContent = '올렸어요! (#' + j.id + ') 건담이 곧 읽어요';
+        load();
+      }).catch(function(){ go.disabled = false; msg.className = 'err'; msg.textContent = '인터넷 문제로 못 올렸어요. 다시 눌러 주세요'; });
+  });
+  load();
+})();
+</script>
+</body>
+</html>
