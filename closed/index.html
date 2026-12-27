@@ -24,9 +24,10 @@
   .files strong{display:block; font-size:16px; font-weight:700}
   .files small{display:block; margin-top:2px; font-size:12.5px; color:var(--dim); overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
   .files em{font-style:normal; font-size:13px; color:var(--dim); font-variant-numeric:tabular-nums}
-  .mem{margin-top:12px}
-  .files .ico{flex:none; width:22px; text-align:center; font-size:18px}
-  .mem em{font-size:20px}
+  .mem{position:relative; display:block; width:min(440px,100%); aspect-ratio:16/10; margin-top:12px; border-radius:14px; overflow:hidden; background:#f3f4f6; border:1px solid var(--line)}
+  .mem img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:0; transition:opacity 1.2s ease}
+  .mem img.on{opacity:1}
+  .mem .cam{position:absolute; left:10px; bottom:8px; font-size:20px; filter:grayscale(1) drop-shadow(0 1px 2px rgba(0,0,0,.35))}
   .ver{margin:28px 0 0; font-size:12.5px; color:var(--dim)}
   .how{width:min(440px,100%); margin:16px 0 0; text-align:left; border:1px solid var(--line); border-radius:14px}
   .how summary{cursor:pointer; list-style:none; padding:14px 18px; font-size:15px; font-weight:700; display:flex; align-items:center; gap:8px}
@@ -80,10 +81,7 @@
     </ol>
     <p>인벤토리 · 포켓몬 · 도감 · 코블달러가 그대로예요. 마을 밖 땅과 네더 · 엔드는 처음 가면 새로 생겨요.</p>
   </details>
-  <div class="files mem"><a href="memories.html">
-      <span class="ico" aria-hidden="true">📸</span>
-      <span><strong>기억저장소</strong><small>우리가 함께 남긴 사진들</small></span><em>›</em>
-    </a></div>
+  <a class="mem" href="memories.html" aria-label="기억저장소"><img id="memA" alt=""><img id="memB" alt=""><span class="cam" aria-hidden="true">📸</span></a>
   <p class="ver">Minecraft 1.21.1 · Fabric Loader 0.20.1 · Java 21 · 코블버스 1.7.42 기반</p>
   <p class="bye fi" style="--i:4.3"><small class="pre">제가 만든 세상에서 즐겨주셔서</small>감사했습니다.<span class="pals"><svg class="me" viewBox="0 -2 24 34" role="img" aria-label="손 흔드는 주끼삐끼"><image href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAgCAYAAAAbifjMAAABjElEQVR4nGNkQAMh/Xb//3J+ZxCTEAPzX714BWaDaObvnAxrCg8xIqtnQjcAWTMIwNggGiSHDpjQBZA1EyPHxEAhYEQX+P///38QnbHRB0V8hv8WiAZGRvxhwIgqT1COEV0gcIbpf1zhAIqJ9Rmn8buA+TsnWCG6Rlg0ogMWULxjM+Tt/c8IPgOmRrgBDFAAimOQRhA918Ad4jwOUTD978drMF354jyGAUzCirwMIAzz91wDD2jQgDDIcf8ZmDhEwPx2CSNMAxiwACYOYTBGF8OqlgGLZlIACyiwYGkcFFgPbr8kzYC/MM3QKBIV5CLNADGkRANyDSfPL5K8wYRN8N+Pt+Qb8OjxH5yKsYUPE4yBnHy/f2HDUPj1DSJlIgMWmEb0dI5LA4YB69FyF0M/w/8aBmusilueHMU0gAENgKK18e0eFFch5xOCBoihRSuqGC/1y0QmSg1gQRdAjk5YQYKcX4hyAfN3ToxoxVacER2Iwoq8gzgQmXBJIAcmejGPDDDCAAZQKxdMv8MAACTGjfCw8As4AAAAAElFTkSuQmCC" x="0" y="0" width="16" height="32"/><image href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAgAAAAECAYAAACzzX7wAAAAYklEQVR4nGP8tFn0P7MQBwM28PfdDwaWWQL/GBj+fWPIZOJimP7vG8PtT8wMfQLsYDaDAAMD49ejsv9BKkHA/A07mD4p8hNMg0xm1Jwv899O7BdD7fO/KMY3SzIzHHrFxgAAAQ8iJglP1msAAAAASUVORK5CYII=" x="3.45" y="-1.4" width="9.1" height="4.6" preserveAspectRatio="none"/><image href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAgAAAAECAYAAACzzX7wAAAAQ0lEQVR4nGN0L/BhQAe5Dv7/Hz17wbDx1klGFgxZBgaGyQc2MsLYTNgUIAPGJ3OE//OJMzEwC3GgSPx994Ph08t/DAB26BKjmXuB1QAAAABJRU5ErkJggg==" x="2.85" y="-1.95" width="10.3" height="5.7" preserveAspectRatio="none"/><g transform="rotate(-165 14 10)"><animateTransform attributeName="transform" type="rotate" values="-145 14 10;-180 14 10;-145 14 10" dur="1.3s" begin="0s" repeatCount="indefinite" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1"/><image href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAQAAAAMCAYAAABFohwTAAAAQ0lEQVR4nGMM6bf7z4AEmGCMv5zfwTQLiBBW5GVgYABhJBUYWmAArOXVi1eoKpi/c4I5IJpIQzHMwLAFZNjb+5/BAgDrBhAZiwnKmwAAAABJRU5ErkJggg==" x="12" y="8" width="4" height="12"/></g></svg><svg class="me" viewBox="0 -2 24 34" role="img" aria-label="손 흔드는 건담"><image href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAgCAYAAAAbifjMAAACuUlEQVR4nJVVz2sTQRR+m9382E3S0EIJHsS/IYcQpJeEghioN+nBWzEXD0UPHpSexat6ETzYW6ngzaOoBBSpObQUT4JQMRfTqMT82GST3ZHvrROys+tWHzxm5ts337z39ptdIsUGn56IXq8nhCfEYDAQ3W6XR2B4psYnVMD5cUy6rtPPD9u8zmQy5Hy8Q0v5JX6mmqYCp2+uhk5ZtNXa89CegCFd6TJ9+Pqey2UEo4kMFchaWao9/Ua6tUrPLo1pY3/AcxjKUE1TAZyWy+Vofc+dY2LSo9dbK4y9uqZrsU3c2B/M5+7o1D8lXQisYzNY33P/2sQ/mQT2GPV6XeC1CSHI8zya7V6mo6MjqlQq9H3tEQetvN2mg4MDKpVKIVIjmUxSIpFgAkmCNfBzrdv+yakUY/AQQSqVIsMweLPrukygaRoLSG6QGOIiCTKZDBNMJhN2bEyn05wFbDqdMgFctQQIEIwRDqJarcZ9ADEcz+FRlgArmojTMEcZIDk8PGQMaQM/OTmh2WwWLmE6nXKKMlU4AhuNBlmWxWTANjc3Iwk0gYgFq1arlM/nCWqUaY/HYxoOh9Tv96nZbIZ0QLJ2eTqC0XngMMdxyLbtf8ugUqnMeyJfmywN/Wm1WsEMyuVyQEgIBAGC5Wtjhc5mjIWa6DhOgECKSYoHJnElWb8EUmz38UO+G0TY5DGm61Ck/4q3btwMlkCKWSYkjMuFk/2UNU0nJON5ESWQYvjqxGVwJkHSMMi2Rzw3TYtHdR1LYNsjejC5wvNb9IJHdR1LkM0vzQMxX9wo17EEw/6vyHnUOpLg+HOb/scMFXhZvE5f76+xkC7svGfsy72LLLbzd98R0U4gPiSkYrEoTNNkFY5Gsvsmj5Bzu92O/y9ISS/KW361IfszS1heXp7fgULB/6GADDcT17vT6QTifwM03ZtMbnuNbQAAAABJRU5ErkJggg==" x="0" y="0" width="16" height="32"/><g transform="rotate(-165 14 10)"><animateTransform attributeName="transform" type="rotate" values="-145 14 10;-180 14 10;-145 14 10" dur="1.3s" begin="-0.45s" repeatCount="indefinite" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1"/><image href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAQAAAAMCAYAAABFohwTAAAAZ0lEQVR4nG2O3Q3AIAiEQVEXcgjdfxnjH81hTfrQSy7Ix0XgWqs654iZaa1FEkKwBsZAYozkvTcw5zwgpWSgtXYAjPjemwQT/APhLWMMgiFUVlW17hWXUvSu7r3/JHLOeg+zLRb7gAfyxy6fu+i5QwAAAABJRU5ErkJggg==" x="12" y="8" width="4" height="12"/></g></svg></span></p>
 </main>
@@ -160,6 +158,22 @@
   }
   T.forEach(function (t) { addEventListener(t, start, true); });
   start();
+})();
+</script>
+<script>
+(function () {
+  var A = document.getElementById('memA'), B = document.getElementById('memB'), list = [], i = 0, cur = A;
+  fetch('assets/memories/memories.json').then(function (r) { return r.json(); }).then(function (j) {
+    list = j.items.map(function (m) { return m.thumb || m.file; });
+    for (var k = list.length - 1; k > 0; k--) { var r = Math.floor(Math.random() * (k + 1)), t = list[k]; list[k] = list[r]; list[r] = t; }
+    if (!list.length) return;
+    A.src = 'assets/memories/' + list[0]; A.onload = function () { A.classList.add('on'); A.onload = null; };
+    setInterval(function () {
+      i = (i + 1) % list.length;
+      var nx = cur === A ? B : A, url = 'assets/memories/' + list[i];
+      var pre = new Image(); pre.onload = function () { nx.src = url; nx.classList.add('on'); cur.classList.remove('on'); cur = nx; }; pre.src = url;
+    }, 3500);
+  }).catch(function () {});
 })();
 </script>
 </body>
