@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>주끼삐끼 서버</title>
+<meta name="description" content="서버를 멈췄어요. 언제든 다시 열 수 있게 파일을 준비해 뒀어요.">
+<meta name="color-scheme" content="light">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+  :root{--ink:#16181d; --dim:#8a8f99; --line:#e6e8ec}
+  *{box-sizing:border-box}
+  html,body{margin:0; height:100%; background:#fff; color:var(--ink)}
+  body{font-family:Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif; -webkit-font-smoothing:antialiased}
+  main{min-height:100%; display:flex; flex-direction:column; justify-content:center; align-items:center; padding:48px 16px; text-align:center}
+  .msg{margin:0 0 40px; font-size:clamp(18px,4.6vw,24px); line-height:1.7; font-weight:600; letter-spacing:-.01em; word-break:keep-all}
+  .msg b{display:block; font-size:1.25em; font-weight:800; margin-bottom:6px}
+  .files{display:flex; flex-direction:column; gap:12px; width:min(440px,100%)}
+  .files a{display:flex; align-items:center; gap:14px; padding:16px 18px; border:1px solid var(--line); border-radius:14px; color:inherit; text-decoration:none; text-align:left; transition:border-color .15s, background .15s}
+  .files a:hover{border-color:var(--ink)}
+  .files a:focus-visible{outline:2px solid var(--ink); outline-offset:2px}
+  .files svg{flex:none; width:22px; height:22px}
+  .files span{flex:1; min-width:0}
+  .files strong{display:block; font-size:16px; font-weight:700}
+  .files small{display:block; margin-top:2px; font-size:12.5px; color:var(--dim); overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+  .files em{font-style:normal; font-size:13px; color:var(--dim); font-variant-numeric:tabular-nums}
+  .ver{margin:28px 0 0; font-size:12.5px; color:var(--dim)}
+  /* 먼지 효과 */
+  #dust{position:fixed; inset:0; z-index:9; pointer-events:none; overflow:hidden; background:#fff}
+  #dust canvas{position:absolute; left:0; top:0; width:100%; height:100%; will-change:transform,opacity,filter}
+  body.dusting main{opacity:0}
+  main{transition:opacity 1.2s ease}
+</style>
+</head>
+<body>
+<div id="dust" hidden></div>
+<main>
+  <p class="msg"><b>서버를 멈췄어요.</b>대신, 언제든 누가 서버를 열면<br>우리가 지은 마을을 살릴 수 있게<br>파일을 준비해 뒀어요.</p>
+  <div class="files">
+    <a href="https://github.com/yyavec/mod-site/releases/download/server-kit-20261225/jookki_world_village_20261225.zip" download>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-4.5-4.5M12 15l4.5-4.5M5 19h14"/></svg>
+      <span><strong>마을 월드</strong><small>jookki_world_village_20261225.zip</small></span><em>74MB</em>
+    </a>
+    <a href="https://github.com/yyavec/mod-site/releases/download/server-kit-20261225/jookki_modpack_20261225.mrpack" download>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-4.5-4.5M12 15l4.5-4.5M5 19h14"/></svg>
+      <span><strong>서버 모드팩</strong><small>jookki_modpack_20261225.mrpack</small></span><em>32MB</em>
+    </a>
+  </div>
+  <p class="ver">Minecraft 1.21.1 · Fabric Loader 0.20.1 · Java 21 · 코블버스 1.7.42 기반</p>
+</main>
+<script>
+(function () {
+  var KEY = 'dust-seen-1225', seen = false;
+  try { seen = localStorage.getItem(KEY) === '1'; } catch (e) {}
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (seen || reduce || /[?&]nodust/.test(location.search)) return;
+  var box = document.getElementById('dust');
+  var W = innerWidth, H = innerHeight;
+  var img = new Image();
+  img.src = W > 700 ? 'old-d.jpg' : 'old-m.jpg';
+  document.body.classList.add('dusting');
+  box.hidden = false;
+  var done = false;
+  function finish() {
+    if (done) return; done = true;
+    document.body.classList.remove('dusting');
+    box.remove();
+    try { localStorage.setItem(KEY, '1'); } catch (e) {}
+  }
+  setTimeout(finish, 9000); // 무슨 일이 있어도 9초 뒤엔 흰 화면
+  img.onerror = finish;
+  img.onload = function () {
+    // 화면 폭에 맞춰 위쪽 기준으로 그림 (작게 그려서 가볍게)
+    var sc = Math.min(1, 720 / W), cw = Math.round(W * sc), ch = Math.round(H * sc);
+    var base = document.createElement('canvas'); base.width = cw; base.height = ch;
+    var bx = base.getContext('2d');
+    bx.fillStyle = '#fff'; bx.fillRect(0, 0, cw, ch);
+    var r = cw / img.width; bx.drawImage(img, 0, 0, cw, img.height * r);
+    var src = bx.getImageData(0, 0, cw, ch).data;
+    var N = 28, layers = [], datas = [];
+    for (var i = 0; i < N; i++) {
+      var c = document.createElement('canvas'); c.width = cw; c.height = ch;
+      var cx = c.getContext('2d'); layers.push(c); datas.push(cx.createImageData(cw, ch));
+    }
+    // 왼쪽 픽셀은 앞 레이어(먼저 날아감), 오른쪽은 뒤 레이어로 — 왼쪽부터 스윽 흩어짐
+    for (var y = 0; y < ch; y++) for (var x = 0; x < cw; x++) {
+      var p = (y * cw + x) * 4;
+      var t = x / cw * 0.75 + Math.random() * 0.25 + (y / ch) * 0.05;
+      var L = Math.min(N - 1, Math.floor(t * N));
+      var d = datas[L].data;
+      d[p] = src[p]; d[p + 1] = src[p + 1]; d[p + 2] = src[p + 2]; d[p + 3] = 255;
+    }
+    layers.forEach(function (c, i) { c.getContext('2d').putImageData(datas[i], 0, 0); c.style.visibility = 'hidden'; box.appendChild(c); });
+    box.appendChild(base);
+    box.style.background = 'transparent';
+    // 잠깐 옛 화면을 보여 준 뒤 흩어짐
+    setTimeout(function () {
+      base.remove();
+      layers.forEach(function (c, i) {
+        c.style.visibility = 'visible';
+        var delay = i * 70, dur = 1400 + Math.random() * 500;
+        var dx = 60 + Math.random() * 140, dy = -(40 + Math.random() * 120), rot = (Math.random() - .5) * 18;
+        c.animate([
+          { transform: 'translate(0,0) rotate(0deg)', opacity: 1, filter: 'blur(0)' },
+          { transform: 'translate(' + dx + 'px,' + dy + 'px) rotate(' + rot + 'deg)', opacity: 0, filter: 'blur(2px)' }
+        ], { duration: dur, delay: delay, easing: 'cubic-bezier(.4,0,.6,1)', fill: 'forwards' });
+      });
+      setTimeout(function () { document.body.classList.remove('dusting'); }, N * 70 + 700);
+      setTimeout(finish, N * 70 + 2100);
+    }, 900);
+  };
+})();
+</script>
+</body>
+</html>
