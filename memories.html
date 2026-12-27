@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <script src="assets/admin.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>추억 저장소 · 노천극장 놀이터</title>
+<title>기억저장소 · 노천극장 놀이터</title>
 <meta name="description" content="노천극장 놀이터에서 함께 남긴 사진들을 이벤트별로 모았어요.">
-<meta property="og:title" content="추억 저장소 · 노천극장 놀이터">
+<meta property="og:title" content="기억저장소 · 노천극장 놀이터">
 <meta property="og:image" content="assets/memories/1561093599637016637_0.webp">
 <meta name="theme-color" content="#0b0c10">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
@@ -182,7 +182,7 @@ button{font:inherit; color:inherit}
     var cats = D.cats.filter(function(c){ return byCat(c.id).length; });
     var cover = all.filter(function(m){ return m.cover; })[0] || coverOf(all);
     var h = '<section class="cover" style="--cv:url(assets/memories/' + esc(cover.thumb) + ')"><figure class="cover-pic"><img src="assets/memories/' + esc(cover.file) + '" alt="' + esc(cover.text || '대표 사진') + '"></figure>'
-      + '<div class="cover-txt"><div class="cover-in"><p class="eyebrow">Nochen Memories</p><h1>추억 저장소</h1>'
+      + '<div class="cover-txt"><div class="cover-in"><p class="eyebrow">Nochen Memories</p><h1>기억저장소</h1>'
       + '<p class="lead">트레이너 배틀부터 우리가 꾸민 마을까지. 노천극장에서 함께 남긴 순간들을 앨범으로 모았어요.</p>'
       + '<div class="stats"><span><b>' + all.length + '</b>장의 사진</span><span><b>' + cats.length + '</b>개의 앨범</span><span><b>' + Object.keys(people).length + '</b>명이 올렸어요</span><span><b>' + Object.keys(days).length + '</b>일의 기록</span></div></div></div></section>'
       + '<div class="wrap"><div class="sec-t"><h2>앨범</h2>' + views('album') + '</div><div class="albums">';
@@ -193,7 +193,7 @@ button{font:inherit; color:inherit}
         + '<p class="album-m">' + span(arr) + ' · ' + arr.length + '장</p></div></a>';
     });
     app.innerHTML = h + '</div></div>';
-    document.title = '추억 저장소 · 노천극장 놀이터';
+    document.title = '기억저장소 · 노천극장 놀이터';
   }
 
   var view = [];
@@ -229,7 +229,7 @@ button{font:inherit; color:inherit}
       });
     } else h += '<div style="height:28px"></div>' + tiles(arr.slice().reverse());
     app.innerHTML = h + '</div>';
-    document.title = c.name + ' · 추억 저장소';
+    document.title = c.name + ' · 기억저장소';
   }
   function dates(){
     view = [];
@@ -240,7 +240,7 @@ button{font:inherit; color:inherit}
       + '<div style="margin-top:22px">' + views('dates') + '</div></div>';
     order.forEach(function(d){ h += '<div class="day" id="d' + d + '"><h2>' + md(d) + ' <small style="font-weight:500; color:var(--text-2)">' + wd(d) + '</small></h2><span>' + g[d].length + '장</span></div>' + tiles(g[d], true); });
     app.innerHTML = h + '</div>';
-    document.title = '날짜별 · 추억 저장소';
+    document.title = '날짜별 · 기억저장소';
   }
   function route(){
     if (!D) return;
@@ -287,7 +287,7 @@ button{font:inherit; color:inherit}
       D.items.forEach(function(x){ if (x.cat === m.cat) x.acover = (x === m); });
       queue['@cover:' + m.cat] = f; toast('⭐ ' + catName(m.cat) + ' 대표 사진으로 정했어요 (저장 중…)');
     } else if (v === 'hide') {
-      if (!confirm('이 사진을 추억 저장소에서 지울까요?')) { var y0 = scrollY; route(); scrollTo(0, y0); return; }
+      if (!confirm('이 사진을 기억저장소에서 지울까요?')) { var y0 = scrollY; route(); scrollTo(0, y0); return; }
       D.items = D.items.filter(function(x){ return x !== m; });
       queue[f] = 'hide'; toast('🗑️ 지웠어요 (저장 중…)');
     } else {
