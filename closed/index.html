@@ -25,7 +25,6 @@
   .files small{display:block; margin-top:2px; font-size:12.5px; color:var(--dim); overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
   .files em{font-style:normal; font-size:13px; color:var(--dim); font-variant-numeric:tabular-nums}
   .ver{margin:28px 0 0; font-size:12.5px; color:var(--dim)}
-  .me{width:56px; height:80px; margin:0 0 18px; overflow:visible}
   .how{width:min(440px,100%); margin:16px 0 0; text-align:left; border:1px solid var(--line); border-radius:14px}
   .how summary{cursor:pointer; list-style:none; padding:14px 18px; font-size:15px; font-weight:700; display:flex; align-items:center; gap:8px}
   .how summary::-webkit-details-marker{display:none}
@@ -36,7 +35,9 @@
   .how li b{color:var(--ink)}
   .how code{font-size:12.5px; background:#f3f4f6; padding:1px 5px; border-radius:5px}
   .how p{margin:0; padding:0 18px 16px; font-size:13px; color:var(--dim); line-height:1.6}
-  .bye{margin:36px 0 0; font-size:17px; font-weight:700}
+  .bye{margin:36px 0 0; font-size:17px; font-weight:700; display:flex; align-items:flex-end; gap:6px}
+  .me{width:34px; height:48px; image-rendering:pixelated; overflow:visible}
+  .me image{image-rendering:pixelated}
   /* 먼지 효과 */
   #dust{position:fixed; inset:0; z-index:9; pointer-events:none; overflow:hidden; background:#fff}
   #dust canvas{position:absolute; left:0; top:0; width:100%; height:100%; will-change:transform,opacity,filter}
@@ -47,14 +48,6 @@
 <body>
 <div id="dust" hidden></div>
 <main>
-  <svg class="me" viewBox="-6 -8 28 40" shape-rendering="crispEdges" role="img" aria-label="손 흔드는 주끼삐끼">
-    <g class="arm" transform="rotate(-165 14 10)"><animateTransform attributeName="transform" type="rotate" values="-145 14 10;-180 14 10;-145 14 10" dur="1.3s" repeatCount="indefinite" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1"/><rect x="12" y="8" width="4" height="10" fill="#5ea145"/><rect x="15" y="8" width="1" height="10" fill="#4a8a35"/><rect x="12" y="16" width="4" height="2" fill="#4a8a35"/></g>
-    <rect x="0" y="8" width="4" height="10" fill="#5ea145"/><rect x="0" y="8" width="1" height="10" fill="#4a8a35"/><rect x="0" y="16" width="4" height="2" fill="#4a8a35"/>
-    <rect x="4" y="18" width="8" height="12" fill="#4a8a35"/><rect x="7" y="18" width="2" height="12" fill="#3f7a2b"/><rect x="4" y="29" width="3" height="1" fill="#3f7a2b"/><rect x="9" y="29" width="3" height="1" fill="#3f7a2b"/>
-    <rect x="4" y="8" width="8" height="10" fill="#5ea145"/><rect x="5" y="9" width="6" height="8" fill="#d0b47d"/><rect x="5" y="12" width="6" height="1" fill="#b8975f"/><rect x="5" y="15" width="6" height="1" fill="#b8975f"/>
-    <rect x="4" y="0" width="8" height="8" fill="#5ea145"/><rect x="4" y="7" width="8" height="1" fill="#4a8a35"/><rect x="6" y="0" width="1" height="1" fill="#4a8a35"/><rect x="10" y="1" width="1" height="1" fill="#4a8a35"/>
-    <rect x="4" y="3" width="3" height="2" fill="#fff"/><rect x="5" y="3" width="2" height="2" fill="#111"/><rect x="9" y="3" width="3" height="2" fill="#fff"/><rect x="10" y="3" width="2" height="2" fill="#111"/>
-  </svg>
   <p class="msg"><b>서버를 멈췄어요.</b>대신, 언제든 누가 서버를 열면<br>우리가 지은 마을을 살릴 수 있게<br>파일을 준비해 뒀어요. 😊</p>
   <div class="files">
     <a href="https://github.com/yyavec/mod-site/releases/download/server-kit-20261225/jookki_world_village_20261225.zip" download>
@@ -78,7 +71,7 @@
     <p>인벤토리 · 포켓몬 · 도감 · 코블달러가 그대로예요. 마을 밖 땅과 네더 · 엔드는 처음 가면 새로 생겨요.</p>
   </details>
   <p class="ver">Minecraft 1.21.1 · Fabric Loader 0.20.1 · Java 21 · 코블버스 1.7.42 기반</p>
-  <p class="bye">감사했습니다.</p>
+  <p class="bye">감사했습니다.<svg class="me" viewBox="0 -2 24 34" role="img" aria-label="손 흔드는 주끼삐끼"><image href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAgCAYAAAAbifjMAAABjElEQVR4nGNkQAMh/Xb//3J+ZxCTEAPzX714BWaDaObvnAxrCg8xIqtnQjcAWTMIwNggGiSHDpjQBZA1EyPHxEAhYEQX+P///38QnbHRB0V8hv8WiAZGRvxhwIgqT1COEV0gcIbpf1zhAIqJ9Rmn8buA+TsnWCG6Rlg0ogMWULxjM+Tt/c8IPgOmRrgBDFAAimOQRhA918Ad4jwOUTD978drMF354jyGAUzCirwMIAzz91wDD2jQgDDIcf8ZmDhEwPx2CSNMAxiwACYOYTBGF8OqlgGLZlIACyiwYGkcFFgPbr8kzYC/MM3QKBIV5CLNADGkRANyDSfPL5K8wYRN8N+Pt+Qb8OjxH5yKsYUPE4yBnHy/f2HDUPj1DSJlIgMWmEb0dI5LA4YB69FyF0M/w/8aBmusilueHMU0gAENgKK18e0eFFch5xOCBoihRSuqGC/1y0QmSg1gQRdAjk5YQYKcX4hyAfN3ToxoxVacER2Iwoq8gzgQmXBJIAcmejGPDDDCAAZQKxdMv8MAACTGjfCw8As4AAAAAElFTkSuQmCC" x="0" y="0" width="16" height="32"/><g transform="rotate(-165 14 10)"><animateTransform attributeName="transform" type="rotate" values="-145 14 10;-180 14 10;-145 14 10" dur="1.3s" repeatCount="indefinite" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1"/><image href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAQAAAAMCAYAAABFohwTAAAAQ0lEQVR4nGMM6bf7z4AEmGCMv5zfwTQLiBBW5GVgYABhJBUYWmAArOXVi1eoKpi/c4I5IJpIQzHMwLAFZNjb+5/BAgDrBhAZiwnKmwAAAABJRU5ErkJggg==" x="12" y="8" width="4" height="12"/></g></svg></p>
 </main>
 <script>
 (function () {
