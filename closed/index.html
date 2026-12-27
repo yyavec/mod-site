@@ -25,6 +25,18 @@
   .files small{display:block; margin-top:2px; font-size:12.5px; color:var(--dim); overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
   .files em{font-style:normal; font-size:13px; color:var(--dim); font-variant-numeric:tabular-nums}
   .ver{margin:28px 0 0; font-size:12.5px; color:var(--dim)}
+  .me{width:56px; height:80px; margin:0 0 18px; overflow:visible}
+  .how{width:min(440px,100%); margin:16px 0 0; text-align:left; border:1px solid var(--line); border-radius:14px}
+  .how summary{cursor:pointer; list-style:none; padding:14px 18px; font-size:15px; font-weight:700; display:flex; align-items:center; gap:8px}
+  .how summary::-webkit-details-marker{display:none}
+  .how summary::after{content:""; margin-left:auto; width:8px; height:8px; border-right:2px solid var(--dim); border-bottom:2px solid var(--dim); transform:rotate(45deg); transition:transform .2s}
+  .how[open] summary::after{transform:rotate(-135deg)}
+  .how ol{margin:0; padding:0 18px 16px 38px; font-size:14px; line-height:1.7; color:#3a3f48}
+  .how li{margin:0 0 6px}
+  .how li b{color:var(--ink)}
+  .how code{font-size:12.5px; background:#f3f4f6; padding:1px 5px; border-radius:5px}
+  .how p{margin:0; padding:0 18px 16px; font-size:13px; color:var(--dim); line-height:1.6}
+  .bye{margin:36px 0 0; font-size:17px; font-weight:700}
   /* 먼지 효과 */
   #dust{position:fixed; inset:0; z-index:9; pointer-events:none; overflow:hidden; background:#fff}
   #dust canvas{position:absolute; left:0; top:0; width:100%; height:100%; will-change:transform,opacity,filter}
@@ -35,7 +47,15 @@
 <body>
 <div id="dust" hidden></div>
 <main>
-  <p class="msg"><b>서버를 멈췄어요.</b>대신, 언제든 누가 서버를 열면<br>우리가 지은 마을을 살릴 수 있게<br>파일을 준비해 뒀어요.</p>
+  <svg class="me" viewBox="-6 -8 28 40" shape-rendering="crispEdges" role="img" aria-label="손 흔드는 주끼삐끼">
+    <g class="arm" transform="rotate(-165 14 10)"><animateTransform attributeName="transform" type="rotate" values="-145 14 10;-180 14 10;-145 14 10" dur="1.3s" repeatCount="indefinite" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1"/><rect x="12" y="8" width="4" height="10" fill="#5ea145"/><rect x="15" y="8" width="1" height="10" fill="#4a8a35"/><rect x="12" y="16" width="4" height="2" fill="#4a8a35"/></g>
+    <rect x="0" y="8" width="4" height="10" fill="#5ea145"/><rect x="0" y="8" width="1" height="10" fill="#4a8a35"/><rect x="0" y="16" width="4" height="2" fill="#4a8a35"/>
+    <rect x="4" y="18" width="8" height="12" fill="#4a8a35"/><rect x="7" y="18" width="2" height="12" fill="#3f7a2b"/><rect x="4" y="29" width="3" height="1" fill="#3f7a2b"/><rect x="9" y="29" width="3" height="1" fill="#3f7a2b"/>
+    <rect x="4" y="8" width="8" height="10" fill="#5ea145"/><rect x="5" y="9" width="6" height="8" fill="#d0b47d"/><rect x="5" y="12" width="6" height="1" fill="#b8975f"/><rect x="5" y="15" width="6" height="1" fill="#b8975f"/>
+    <rect x="4" y="0" width="8" height="8" fill="#5ea145"/><rect x="4" y="7" width="8" height="1" fill="#4a8a35"/><rect x="6" y="0" width="1" height="1" fill="#4a8a35"/><rect x="10" y="1" width="1" height="1" fill="#4a8a35"/>
+    <rect x="4" y="3" width="3" height="2" fill="#fff"/><rect x="5" y="3" width="2" height="2" fill="#111"/><rect x="9" y="3" width="3" height="2" fill="#fff"/><rect x="10" y="3" width="2" height="2" fill="#111"/>
+  </svg>
+  <p class="msg"><b>서버를 멈췄어요.</b>대신, 언제든 누가 서버를 열면<br>우리가 지은 마을을 살릴 수 있게<br>파일을 준비해 뒀어요. 😊</p>
   <div class="files">
     <a href="https://github.com/yyavec/mod-site/releases/download/server-kit-20261225/jookki_world_village_20261225.zip" download>
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-4.5-4.5M12 15l4.5-4.5M5 19h14"/></svg>
@@ -46,7 +66,19 @@
       <span><strong>서버 모드팩</strong><small>jookki_modpack_20261225.mrpack</small></span><em>32MB</em>
     </a>
   </div>
+  <details class="how">
+    <summary>📖 사용법</summary>
+    <ol>
+      <li><b>자바 21</b>을 설치해요. (메모리 8GB 이상 컴퓨터 추천)</li>
+      <li><b>서버 모드팩</b>(.mrpack)을 서버 폴더에 풀어요. <code>mrpack-install</code> 같은 도구를 쓰면 모드 145개가 알아서 받아져요.</li>
+      <li><b>마을 월드</b>(.zip)를 풀면 나오는 <code>world</code> 폴더를 서버 폴더 안에 넣어요.</li>
+      <li><code>start.bat</code>을 실행해요. 처음엔 <code>eula.txt</code>의 <code>false</code>를 <code>true</code>로 바꾸고 한 번 더 실행해요.</li>
+      <li>접속하는 친구들은 같은 <b>.mrpack</b> 파일을 모드린스 앱이나 Prism 런처에서 열면 똑같은 게임이 깔려요.</li>
+    </ol>
+    <p>인벤토리 · 포켓몬 · 도감 · 코블달러가 그대로예요. 마을 밖 땅과 네더 · 엔드는 처음 가면 새로 생겨요.</p>
+  </details>
   <p class="ver">Minecraft 1.21.1 · Fabric Loader 0.20.1 · Java 21 · 코블버스 1.7.42 기반</p>
+  <p class="bye">감사했습니다.</p>
 </main>
 <script>
 (function () {
