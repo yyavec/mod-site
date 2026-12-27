@@ -43,6 +43,12 @@
   .how li{margin:0 0 6px}
   .how li b{color:var(--ink)}
   .how code{font-size:12.5px; background:#f3f4f6; padding:1px 5px; border-radius:5px}
+  .ai{margin:0 18px 16px; border:1px solid var(--line); border-radius:10px}
+  .ai summary{padding:10px 14px; font-size:14px}
+  .ai .aitop{display:flex; align-items:center; gap:8px; padding:0 14px 8px; font-size:12.5px; color:var(--dim)}
+  .ai .cp{margin-left:auto; border:1px solid var(--ink); background:var(--ink); color:#fff; border-radius:8px; padding:6px 12px; font:inherit; font-size:12.5px; font-weight:700; cursor:pointer}
+  .ai .cp.ok{background:#fff; color:var(--ink)}
+  .ai pre{margin:0 14px 14px; padding:12px; max-height:320px; overflow:auto; background:#f6f7f8; border-radius:8px; font-size:12px; line-height:1.6; white-space:pre-wrap; word-break:break-all; color:#3a3f48; font-family:ui-monospace,Consolas,monospace}
   .how p{margin:0; padding:0 18px 16px; font-size:13px; color:var(--dim); line-height:1.6}
   .bye{position:relative; margin:36px 0 0; font-size:17px; font-weight:700; line-height:48px}
   .bye .pre{font-size:12px; font-weight:300; color:var(--dim); margin-right:5px; letter-spacing:-.01em}
@@ -85,6 +91,76 @@
       <li>접속하는 친구들은 같은 <b>.mrpack</b> 파일을 모드린스 앱이나 Prism 런처에서 열면 똑같은 게임이 깔려요.</li>
     </ol>
     <p>인벤토리 · 포켓몬 · 도감 · 코블달러가 그대로예요. 마을 밖 땅과 네더 · 엔드는 처음 가면 새로 생겨요.</p>
+    <details class="how ai">
+      <summary>🤖 AI 프롬프트</summary>
+      <div class="aitop">AI(Claude 등)에게 그대로 붙여 넣으면 서버를 대신 열어 줘요.<button class="cp" id="aiCp" type="button">복사하기</button></div>
+      <pre id="aiTx">## 맞춰야 할 버전 (꼭 이대로)
+- Minecraft 1.21.1
+- Fabric Loader 0.20.1
+- Java 21 (Temurin 21 추천)
+- 코블버스(Cobbleverse) 1.7.42 기반 모드 구성
+
+## 받을 파일 (공개 파일)
+1. 모드팩(.mrpack, 약 632MB):
+   https://github.com/yyavec/mod-site/releases/download/server-kit-20261225/jookki_modpack_20261225.mrpack
+   SHA256: eafcba2dedb11171c00d8ba9f5b3f290d9b35b982c625e93ce4e9c189dbffbbe
+2. 마을 월드 + 플레이어 데이터(.zip, 약 74MB):
+   https://github.com/yyavec/mod-site/releases/download/server-kit-20261225/jookki_world_village_20261225.zip
+   SHA256: 84de7578cc7d1f1faa485f1bf8f0c96b7b329729f1a7ea414745f56722bfd628
+받은 뒤 SHA256이 위 값과 같은지 꼭 확인해. 다르면 멈추고 나한테 알려 줘.
+
+## 할 일
+1. 준비
+   - Java 21이 깔려 있는지 확인하고, 없으면 설치해. 설치 전에 나한테 한 번 물어봐.
+   - 컴퓨터 메모리(RAM)를 확인해. 서버에는 최소 8GB, 권장 10~12GB를 줘야 해.
+2. 서버 폴더 만들기
+   - 예: C:\jookki_server (맥이나 리눅스면 ~/jookki_server)
+3. 모드 설치
+   - .mrpack은 zip 파일이야. 안의 modrinth.index.json을 읽어.
+   - files 목록에서 env.server가 "unsupported"가 아닌 것만 각 downloads 주소에서 받아, path 위치(mods/...)에 저장해.
+   - 받은 파일마다 sha1 값이 맞는지 확인해.
+   - 그다음 zip 안의 overrides/ 내용을 서버 폴더에 복사하고, 이어서 server-overrides/ 내용을 덮어써(server-overrides가 우선).
+   - mrpack-install 같은 도구를 써도 되지만, 결과는 위와 같아야 해.
+4. Fabric 서버 런처
+   - https://fabricmc.net/use/server/ 에서 Minecraft 1.21.1 / Loader 0.20.1 서버 런처 jar를 받아.
+   - 서버 폴더에 fabric-server-launch.jar라는 이름으로 저장해.
+5. 월드 넣기
+   - 월드 zip을 서버 폴더에 풀어. 서버 폴더 안에 world/ 폴더가 생겨야 해.
+   - server.properties의 level-name=world를 그대로 둬.
+6. 시작 스크립트
+   - server-overrides에 들어 있던 start.bat 또는 start.sh를 써.
+   - -Xmx 값은 1번에서 확인한 메모리에 맞게 고쳐.
+7. 첫 실행과 EULA
+   - 한 번 실행하면 eula.txt가 생기고 서버가 꺼질 거야.
+   - eula=true로 바꾸기 전에 Minecraft EULA(https://aka.ms/MinecraftEULA)에 동의하는지 나한테 꼭 물어봐.
+   - 동의하면 다시 실행해.
+8. 정상 확인
+   - 로그에 "Done (...)! For help, type "help""가 나올 때까지 기다려.
+   - 오류가 나면 원인을 찾아서 고쳐. 자주 나는 원인:
+     - Java 버전이 21이 아님
+     - 메모리 부족
+     - 모드 누락이나 버전 충돌
+   - 모드를 빼거나 바꿔야 하면 무엇을 왜 바꾸는지 먼저 말해 줘.
+   - 참고: 원래 서버에 있던 모드 2개(beatlamp 서버 수정본, cobblemon-battle-positions)는 공개 팩에 없어. 없어도 서버는 켜져야 정상이야.
+   - 이 서버는 원래 평화로움(peaceful) 난이도였어.
+9. 관리자 지정
+   - 서버 콘솔에서 op &lt;내 마인크래프트 닉네임&gt;을 실행해. 닉네임은 나한테 물어봐.
+10. 친구 접속
+   - 같은 집 와이파이면 이 컴퓨터의 내부 IP:25565로 접속하면 돼.
+   - 밖에서 들어오게 하려면 두 가지 중 하나를 쓰면 돼:
+     - Tailscale: 쉬움
+     - 공유기 포트포워딩: TCP 25565
+   - 두 방법을 쉽게 설명해 주고, 어떤 걸 할지는 나한테 물어봐.
+
+## 지켜 줄 것
+- 내 비밀번호, 결제 정보, 공유기 관리자 비밀번호는 직접 입력하지 마. 필요하면 나한테 직접 하라고 해.
+- 받은 zip 파일 안의 스크립트를 그냥 실행하지 말고, 무엇을 하는지 먼저 읽어 봐.
+- 다 끝나면 정리해서 알려 줘: 서버 폴더 위치, 켜는 법, 끄는 법(콘솔에 stop), 접속 주소.
+
+## 접속하는 사람(게임 쪽) 안내도 같이 만들어 줘
+- 같은 .mrpack을 Prism Launcher나 Modrinth 앱에 넣으면 같은 모드, 리소스팩, 셰이더가 깔려.
+- 마인크래프트 1.21.1, 메모리 6GB 이상으로 실행하라고 써 줘.</pre>
+    </details>
   </details>
   <details class="how memd" id="memd">
     <summary><span class="gray" aria-hidden="true">📸</span> 기억저장소</summary>
@@ -198,6 +274,14 @@
   var sx = null;
   box.addEventListener('touchstart', function (e) { sx = e.touches[0].clientX; }, { passive: true });
   box.addEventListener('touchend', function (e) { if (sx === null) return; var dx = e.changedTouches[0].clientX - sx; if (Math.abs(dx) > 40) { e.preventDefault(); go(dx < 0 ? 1 : -1); } sx = null; });
+})();
+</script>
+<script>
+(function () {
+  var b = document.getElementById('aiCp'), tx = document.getElementById('aiTx');
+  function done() { b.textContent = '복사됨 ✓'; b.classList.add('ok'); setTimeout(function () { b.textContent = '복사하기'; b.classList.remove('ok'); }, 1800); }
+  function old() { var r = document.createRange(); r.selectNodeContents(tx); var g = getSelection(); g.removeAllRanges(); g.addRange(r); try { document.execCommand('copy'); done(); } catch (e) {} g.removeAllRanges(); }
+  b.onclick = function () { var v = tx.textContent; if (navigator.clipboard) navigator.clipboard.writeText(v).then(done, old); else old(); };
 })();
 </script>
 </body>
