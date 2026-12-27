@@ -122,7 +122,10 @@
     var bx = base.getContext('2d');
     bx.fillStyle = '#fff'; bx.fillRect(0, 0, cw, ch);
     var r = cw / img.width; bx.drawImage(img, 0, 0, cw, img.height * r);
-    var src = bx.getImageData(0, 0, cw, ch).data;
+    var sd = bx.getImageData(0, 0, cw, ch), src = sd.data;
+    // 흑백으로
+    for (var q = 0; q < src.length; q += 4) { var g = Math.round(src[q] * .299 + src[q + 1] * .587 + src[q + 2] * .114); src[q] = src[q + 1] = src[q + 2] = g; }
+    bx.putImageData(sd, 0, 0);
     var N = 28, layers = [], datas = [];
     for (var i = 0; i < N; i++) {
       var c = document.createElement('canvas'); c.width = cw; c.height = ch;
