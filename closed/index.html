@@ -41,10 +41,6 @@
   .pals{position:absolute; left:100%; bottom:0; margin-left:16px; display:flex; gap:2px; line-height:0}
   .me{width:34px; height:48px; image-rendering:pixelated; overflow:visible}
   .me image{image-rendering:pixelated}
-  .snd{position:fixed; right:14px; bottom:14px; z-index:5; width:34px; height:34px; border:1px solid var(--line); border-radius:50%; background:#fff; color:var(--dim); display:grid; place-items:center; cursor:pointer; padding:0; opacity:.7}
-  .snd:hover{opacity:1}
-  .snd svg{width:16px; height:16px}
-  .snd .off{display:none} .snd.muted .on{display:none} .snd.muted .off{display:block}
   /* 먼지 효과 */
   #dust{position:fixed; inset:0; z-index:9; pointer-events:none; overflow:hidden; background:#fff}
   #dust canvas{position:absolute; left:0; top:0; width:100%; height:100%; will-change:transform,opacity,filter}
@@ -57,7 +53,6 @@
 <body>
 <div id="dust" hidden></div>
 <audio id="bgm" src="bgm.m4a" loop preload="auto"></audio>
-<button class="snd" id="snd" type="button" aria-label="배경음악 끄기"><svg class="on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/></svg><svg class="off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M17 9l5 6M22 9l-5 6"/></svg></button>
 
 <main>
   <p class="msg"><b>서버를 멈췄어요.</b><span>대신, 언제든 누가 서버를 열면</span><span>우리가 지은 마을을 살릴 수 있게</span><span>파일을 준비해 뒀어요. 😊</span></p>
@@ -149,25 +144,15 @@
 </script>
 <script>
 (function () {
-  var a = document.getElementById('bgm'), b = document.getElementById('snd'), muted = false, started = false;
-  try { muted = localStorage.getItem('bgm-muted') === '1'; } catch (e) {}
-  a.volume = 0.6;
-  function ui() { b.classList.toggle('muted', muted || !started); b.setAttribute('aria-label', muted || !started ? '배경음악 켜기' : '배경음악 끄기'); }
-  function start(e) {
-    if (muted || started || (e && b.contains(e.target))) return;
+  var a = document.getElementById('bgm'), started = false, T = ['pointerdown', 'keydown', 'touchstart'];
+  a.volume = 0.5;
+  function start() {
+    if (started) return;
     var p = a.play();
-    if (p && p.then) p.then(function () { started = true; ui(); off(); }).catch(function () {}); else { started = true; ui(); off(); }
+    if (p && p.then) p.then(function () { started = true; T.forEach(function (t) { removeEventListener(t, start, true); }); }).catch(function () {});
   }
-  function off() { ['pointerdown', 'keydown', 'touchstart'].forEach(function (t) { removeEventListener(t, start, true); }); }
-  ['pointerdown', 'keydown', 'touchstart'].forEach(function (t) { addEventListener(t, start, true); });
-  b.addEventListener('click', function (e) {
-    e.stopPropagation();
-    if (started && !muted) { muted = true; a.pause(); }
-    else { muted = false; a.play().then(function () { started = true; ui(); }).catch(function () {}); }
-    try { localStorage.setItem('bgm-muted', muted ? '1' : '0'); } catch (e) {}
-    ui();
-  });
-  ui(); start();
+  T.forEach(function (t) { addEventListener(t, start, true); });
+  start();
 })();
 </script>
 </body>
